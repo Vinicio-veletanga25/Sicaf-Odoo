@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- MENÚ PRINCIPAL -->
+    <menuitem name="TALENTO HUMANO" id="men_pri_ges_rrhh" />
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem name="MENU" id="men_sec_ges_rrhh" parent="men_pri_ges_rrhh" sequence="1" />
+</odoo>

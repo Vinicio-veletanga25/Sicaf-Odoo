@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<templates id="template" xml:space="preserve">
+       <t t-extend="ListView.buttons">
+       <t t-jquery="div.o_list_buttons" t-operation="prepend">
+            <t t-if="widget.modelName=='servidores'">
+                <button class="btn btn-primary my_btn_gen_ser" type="object">LISTAR SERVIDORES</button>
+            </t>
+        </t>
+    </t>
+     <t t-extend="ListView.buttons">
+       <t t-jquery="div.o_list_buttons" t-operation="prepend">
+            <t t-if="widget.modelName=='control.horario'">
+                <button class="btn btn-primary my_btn_gen_control" type="object">LISTAR SERVIDORES</button>
+            </t>
+        </t>
+    </t>
+    <t t-extend="ListView.buttons">
+       <t t-jquery="div.o_list_buttons" t-operation="prepend">
+            <t t-if="widget.modelName=='servidores'">
+                <button class="btn btn-primary my_btn_gen_anios" type="object">LISTAR AÑOS</button>
+            </t>
+        </t>
+    </t>
+</templates>

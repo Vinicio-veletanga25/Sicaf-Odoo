@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- VISTA FORM: DISTRIBUTIVO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_distributivo_form">
+        <field name="name">distributivo.form</field>
+        <field name="model">ges.rrhh.distributivo</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="distributivo">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="partida_codigo" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                    <!-- <field name="cargo" /> -->
+                    <field name="regimen_laboral" />
+                    <field name="nivel" />
+                    <field name="rmu_anual" />
+                    <field name="decimo_tercero" />
+                    <field name="decimo_cuarto" />
+                    <field name="fondo_reserva" />
+                    <field name="aporte_patronal" />
+                    <field name="aporte_personal" />
+                    <field name="vacaciones" />
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_ges_rrhh_distributivo_tree">
+        <field name="name">distributivo.tree</field>
+        <field name="model">ges.rrhh.distributivo</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="distributivo" editable="top" create="false">
+                <field name="codigo" />
+                <field name="partida_codigo" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                <!-- <field name="cargo" /> -->
+                <field name="regimen_laboral" />
+                <field name="nivel" />
+                <field name="rmu_anual" sum="Total" />
+                <field name="decimo_tercero" />
+                <field name="decimo_cuarto" />
+                <field name="fondo_reserva" />
+                <field name="aporte_patronal" />
+                <field name="aporte_personal" />
+                <field name="vacaciones" />
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_ges_rrhh_distributivo_pivot">
+        <field name="name">distributivo.tree</field>
+        <field name="model">ges.rrhh.distributivo</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="distributivo">
+                <field name="codigo" />
+                <field name="partida_codigo" />
+                <!-- <field name="cargo" /> -->
+                <field name="regimen_laboral" />
+                <field name="nivel" />
+                <field name="rmu_anual" />
+                <field name="decimo_tercero" />
+                <field name="decimo_cuarto" />
+                <field name="fondo_reserva" />
+                <field name="aporte_patronal" />
+                <field name="aporte_personal" />
+                <field name="vacaciones" />
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_ges_rrhh_distributivo">
+        <field name="name">DISTRIBUTIVO</field>
+        <field name="res_model">ges.rrhh.distributivo</field>
+        <field name="context">{'group_by':'item'}</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+
+    <menuitem name="DISTRIBUTIVO" id="menu_ges_rrhh_distributivo" action="action_ges_rrhh_distributivo" parent="men_pri_ges_rrhh" sequence="5" />
+</odoo>

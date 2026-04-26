@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<odoo>
+    <!-- VISTA FORM: ENTIDADFINANCIERA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_entidadfinanciera_form">
+        <field name="name">entidadfinanciera.form</field>
+        <field name="model">ges.rrhh.entidadfinanciera</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="entidadfinanciera">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="nombre" select="2" />
+                    <field name="descripcion" select="0" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: ENTIDADFINANCIERA -->
+
+    <!-- VISTA TREE: ENTIDADFINANCIERA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_entidadfinanciera_tree">
+        <field name="name">entidadfinanciera.tree</field>
+        <field name="model">ges.rrhh.entidadfinanciera</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="entidadfinanciera">
+                <field name="codigo" />
+                <field name="nombre" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: ENTIDADFINANCIERA -->
+
+    <!-- VISTA PIVOT: ENTIDADFINANCIERA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_entidadfinanciera_pivot">
+        <field name="name">entidadfinanciera.tree</field>
+        <field name="model">ges.rrhh.entidadfinanciera</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="entidadfinanciera">
+                <field name="codigo" />
+                <field name="nombre" />
+                <field name="descripcion" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: ENTIDADFINANCIERA -->
+
+    <!-- MODELO: ENTIDADFINANCIERA -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_entidadfinanciera">
+        <field name="name">ENTIDAD FINANCIERA</field>
+        <field name="res_model">ges.rrhh.entidadfinanciera</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: ENTIDADFINANCIERA -->
+
+    <!-- MENÚ SECUNDARIO: ENTIDADFINANCIERA -->
+    <menuitem name="ENTIDAD FINANCIERA" id="menu_ges_rrhh_entidadfinanciera" action="action_ges_rrhh_entidadfinanciera" parent="men_sec_ges_rrhh" />
+</odoo>

@@ -1,0 +1,11 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"access_control_horario","control.horario","model_control_horario","base.group_user",1,1,1,1
+"access_fechas_festivas","fechas.festivas","model_fechas_festivas","base.group_user",1,1,1,1
+"access_fechas_frecuperable","fechas.recuperable","model_fechas_recuperable","base.group_user",1,1,1,1
+"access_control_horario_asistencia","control.horario.asistencia","model_control_horario_asistencia","base.group_user",1,1,1,1
+"access_crear_horario","crear.horario","model_crear_horario","base.group_user",1,1,1,1
+"access_intermedia_festivos","intermedia_festivos","model_intermedia_festivos","base.group_user",1,1,1,1
+"access_servidores","servidores","model_servidores","base.group_user",1,1,1,1
+"access_anios","anios","model_anios","base.group_user",1,1,1,1
+"access_meses","meses","model_meses","base.group_user",1,1,1,1
+"access_dias","dias","model_dias","base.group_user",1,1,1,1

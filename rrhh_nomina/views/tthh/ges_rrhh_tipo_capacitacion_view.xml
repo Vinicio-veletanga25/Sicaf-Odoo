@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<odoo>
+    <!-- VISTA FORM: TIPOCAPACITACION -->
+    <record model="ir.ui.view" id="view_ges_rrhh_tipocapacitacion_form">
+        <field name="name">tipocapacitacion.form</field>
+        <field name="model">ges.rrhh.tipocapacitacion</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="tipocapacitacion">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="descripcion" select="2" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: TIPOCAPACITACION -->
+
+    <!-- VISTA TREE: TIPOCAPACITACION -->
+    <record model="ir.ui.view" id="view_ges_rrhh_tipocapacitacion_tree">
+        <field name="name">tipocapacitacion.tree</field>
+        <field name="model">ges.rrhh.tipocapacitacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="tipocapacitacion">
+                <field name="codigo" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: TIPOCAPACITACION -->
+
+    <!-- VISTA PIVOT: TIPOCAPACITACION -->
+    <record model="ir.ui.view" id="view_ges_rrhh_tipocapacitacion_pivot">
+        <field name="name">tipocapacitacion.tree</field>
+        <field name="model">ges.rrhh.tipocapacitacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="tipocapacitacion">
+                <field name="codigo" />
+                <field name="descripcion" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: TIPOCAPACITACION -->
+
+    <!-- MODELO: TIPOCAPACITACION -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_tipocapacitacion">
+        <field name="name">TIPO DE CAPACITACIÓN</field>
+        <field name="res_model">ges.rrhh.tipocapacitacion</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: TIPOCAPACITACION -->
+
+    <!-- MENÚ SECUNDARIO: TIPOCAPACITACION -->
+    <menuitem name="TIPO DE CAPACITACION" id="menu_ges_rrhh_tipocapacitacion" action="action_ges_rrhh_tipocapacitacion" parent="men_sec_ges_rrhh" />
+
+</odoo>

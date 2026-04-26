@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- <act_window name="Ver" id="update_state_action" res_model="ges.rrhh.motivo" binding_model="ges.rrhh.motivo" binding_views="list" view_mode="list" target="new" /> -->
+
+    <!-- VISTA FORM: MOTIVO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_motivo_form">
+        <field name="name">motivo.form</field>
+        <field name="model">ges.rrhh.motivo</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="motivo">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="descripcion" select="2" />
+                    <field name="tipo" select="0" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: MOTIVO -->
+
+    <!-- VISTA TREE: MOTIVO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_motivo_tree">
+        <field name="name">motivo.tree</field>
+        <field name="model">ges.rrhh.motivo</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="motivo">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="tipo" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: MOTIVO -->
+
+    <!-- VISTA PIVOT: MOTIVO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_motivo_pivot">
+        <field name="name">motivo.tree</field>
+        <field name="model">ges.rrhh.motivo</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="motivo">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="tipo" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: MOTIVO -->
+
+    <!-- MODELO: MOTIVO -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_motivo">
+        <field name="name">MOTIVO</field>
+        <field name="res_model">ges.rrhh.motivo</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: MOTIVO -->
+
+    <!-- MENÚ SECUNDARIO: MOTIVO -->
+    <menuitem name="MOTIVO" id="menu_ges_rrhh_motivo" action="action_ges_rrhh_motivo" parent="men_sec_ges_rrhh" />
+
+</odoo>

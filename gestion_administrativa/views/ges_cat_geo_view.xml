@@ -1,0 +1,293 @@
+<?xml version="1.0"?>
+<odoo>
+
+     <!-- MENÚ SECUNDARIO -->
+    <menuitem name="GEOGRÁFICO" id="men_sec_ges_cat_geo" parent="men_pri_ges_cat"/>
+
+     <!-- VISTA FORM: PAIS -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_pais_form">
+        <field name="name">pais.form</field>
+        <field name="model">ges.cat.geo.pais</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="pais">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PAIS -->
+
+    <!-- VISTA TREE: PAIS -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_pais_tree">
+        <field name="name">pais.tree</field>
+        <field name="model">ges.cat.geo.pais</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="pais" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PAIS -->
+
+    <!-- VISTA PIVOT: PAIS -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_pais_pivot">
+        <field name="name">pais.tree</field>
+        <field name="model">ges.cat.geo.pais</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="pais">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PAIS -->
+
+    <!-- MODELO: PAIS -->
+    <record model="ir.actions.act_window" id="action_ges_cat_geo_pais">
+        <field name="name">PAIS</field>
+        <field name="res_model">ges.cat.geo.pais</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PAIS -->
+
+    <!-- MENÚ SECUNDARIO: PAIS -->
+    <menuitem name="PAIS" id="menu_ges_cat_geo_pais" action="action_ges_cat_geo_pais" parent="men_sec_ges_cat_geo" sequence="1"/>
+
+    <!-- VISTA FORM: REGION -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_region_form">
+        <field name="name">region.form</field>
+        <field name="model">ges.cat.geo.region</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="region">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="pais_id" select="2"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: REGION -->
+
+    <!-- VISTA TREE: REGION -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_region_tree">
+        <field name="name">region.tree</field>
+        <field name="model">ges.cat.geo.region</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="region" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="pais_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: REGION -->
+
+    <!-- VISTA PIVOT: REGION -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_region_pivot">
+        <field name="name">region.tree</field>
+        <field name="model">ges.cat.geo.region</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="region">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: REGION -->
+
+    <!-- MODELO: REGION -->
+    <record model="ir.actions.act_window" id="action_ges_cat_geo_region">
+        <field name="name">REGION</field>
+        <field name="res_model">ges.cat.geo.region</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: REGION -->
+
+    <!-- MENÚ SECUNDARIO: REGION -->
+    <menuitem name="REGION" id="menu_ges_cat_geo_region" action="action_ges_cat_geo_region" parent="men_sec_ges_cat_geo" sequence="2"/>
+        
+    <!-- VISTA FORM: PROVINCIA -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_provincia_form">
+        <field name="name">provincia.form</field>
+        <field name="model">ges.cat.geo.provincia</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="provincia">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="region_id" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PROVINCIA -->
+
+    <!-- VISTA TREE: PROVINCIA -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_provincia_tree">
+        <field name="name">provincia.tree</field>
+        <field name="model">ges.cat.geo.provincia</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="provincia" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="region_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PROVINCIA -->
+
+    <!-- VISTA PIVOT: PROVINCIA -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_provincia_pivot">
+        <field name="name">provincia.tree</field>
+        <field name="model">ges.cat.geo.provincia</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="provincia">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="region_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PROVINCIA -->
+
+    <!-- MODELO: PROVINCIA -->
+    <record model="ir.actions.act_window" id="action_ges_cat_geo_provincia">
+        <field name="name">PROVINCIA</field>
+        <field name="res_model">ges.cat.geo.provincia</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PROVINCIA -->
+
+    <!-- MENÚ SECUNDARIO: PROVINCIA -->
+    <menuitem name="PROVINCIA" id="menu_ges_cat_geo_provincia" action="action_ges_cat_geo_provincia" parent="men_sec_ges_cat_geo" sequence="3"/>
+        
+    <!-- VISTA FORM: CANTON -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_canton_form">
+        <field name="name">canton.form</field>
+        <field name="model">ges.cat.geo.canton</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="canton">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="provincia_id" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CANTON -->
+
+    <!-- VISTA TREE: CANTON -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_canton_tree">
+        <field name="name">canton.tree</field>
+        <field name="model">ges.cat.geo.canton</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="canton" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="provincia_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CANTON -->
+
+    <!-- VISTA PIVOT: CANTON -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_canton_pivot">
+        <field name="name">canton.tree</field>
+        <field name="model">ges.cat.geo.canton</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="canton">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="provincia_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: CANTON -->
+
+    <!-- MODELO: CANTON -->
+    <record model="ir.actions.act_window" id="action_ges_cat_geo_canton">
+        <field name="name">CANTON</field>
+        <field name="res_model">ges.cat.geo.canton</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: CANTON -->
+
+    <!-- MENÚ SECUNDARIO: CANTON -->
+    <menuitem name="CANTON" id="menu_ges_cat_geo_canton" action="action_ges_cat_geo_canton" parent="men_sec_ges_cat_geo" sequence="4"/>
+        
+    <!-- VISTA FORM: PARROQUIA -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_parroquia_form">
+        <field name="name">parroquia.form</field>
+        <field name="model">ges.cat.geo.parroquia</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="parroquia">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="canton_id" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PARROQUIA -->
+
+    <!-- VISTA TREE: PARROQUIA -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_parroquia_tree">
+        <field name="name">parroquia.tree</field>
+        <field name="model">ges.cat.geo.parroquia</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="parroquia" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="canton_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PARROQUIA -->
+
+    <!-- VISTA PIVOT: PARROQUIA -->
+    <record model="ir.ui.view" id="view_ges_cat_geo_parroquia_pivot">
+        <field name="name">parroquia.tree</field>
+        <field name="model">ges.cat.geo.parroquia</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="parroquia">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="canton_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PARROQUIA -->
+
+    <!-- MODELO: PARROQUIA -->
+    <record model="ir.actions.act_window" id="action_ges_cat_geo_parroquia">
+        <field name="name">PARROQUIA</field>
+        <field name="res_model">ges.cat.geo.parroquia</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PARROQUIA -->
+
+    <!-- MENÚ SECUNDARIO: PARROQUIA -->
+    <menuitem name="PARROQUIA" id="menu_ges_cat_geo_parroquia" action="action_ges_cat_geo_parroquia" parent="men_sec_ges_cat_geo" sequence="5"/>
+        
+</odoo>

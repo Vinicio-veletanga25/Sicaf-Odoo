@@ -1,0 +1,13 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"access_com_orden","com.Orden","model_com_orden","base.group_user",1,1,1,1
+"access_prv_proveedor","prv.Proveedor","model_prv_proveedor","base.group_user",1,1,1,1
+"access_prd_producto","prd.Producto","model_prd_producto","base.group_user",1,1,1,1
+"access_prv_proveedororden","prv.ProveedorOrden","model_prv_proveedororden","base.group_user",1,1,1,1
+"access_prv_proveedorordendetalle","prv.ProveedorOrdenDetalle","model_prv_proveedorordendetalle","base.group_user",1,1,1,1
+"access_prd_iva","prd.Iva","model_prd_iva","base.group_user",1,1,1,1
+"access_prd_unidadmedida","prd.UnidadMedida","model_prd_unidadmedida","base.group_user",1,1,1,1
+"access_prd_tipoproducto","prd.TipoProducto","model_prd_tipoproducto","base.group_user",1,1,1,1
+"access_com_plazoejecucion","com.PlazoEjecucion","model_com_plazoejecucion","base.group_user",1,1,1,1
+"access_com_modalidadejecucion","com.ModalidadEjecucion","model_com_modalidadejecucion","base.group_user",1,1,1,1
+"access_com_condicionpago","com.CondicionPago","model_com_condicionpago","base.group_user",1,1,1,1
+"access_com_certificadoorden","com.CertificadoOrden","model_com_certificadoorden","base.group_user",1,1,1,1

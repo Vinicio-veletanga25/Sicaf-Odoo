@@ -1,0 +1,297 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem name="CENTRO GESTOR" id="men_sec_ges_cat_cen" parent="men_pri_ges_cat"/>
+
+    <!-- VISTA FORM: AMBITO -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_ambito_form">
+        <field name="name">ambito.form</field>
+        <field name="model">ges.cat.cen.ambito</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="ambito">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="detalle" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: AMBITO -->
+
+    <!-- VISTA TREE: AMBITO -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_ambito_tree">
+        <field name="name">ambito.tree</field>
+        <field name="model">ges.cat.cen.ambito</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="ambito" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="detalle"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: AMBITO -->
+
+    <!-- VISTA PIVOT: AMBITO -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_ambito_pivot">
+        <field name="name">ambito.pivot</field>
+        <field name="model">ges.cat.cen.ambito</field>
+        <field name="type">pivot</field>
+        <field name="arch" type="xml">
+            <pivot string="ambito">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="detalle"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: AMBITO -->
+
+    <!-- MODELO: AMBITO -->
+    <record model="ir.actions.act_window" id="action_ges_cat_cen_ambito">
+        <field name="name">AMBITO</field>
+        <field name="res_model">ges.cat.cen.ambito</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: AMBITO -->
+
+    <!-- MENÚ SECUNDARIO: AMBITO -->
+    <menuitem name="AMBITO" id="menu_ges_cat_cen_ambito" action="action_ges_cat_cen_ambito" parent="men_sec_ges_cat_cen"/>
+        
+    <!-- VISTA FORM: UDAF -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_udaf_form">
+        <field name="name">udaf.form</field>
+        <field name="model">ges.cat.cen.udaf</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="udaf">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="ambito_id" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: UDAF -->
+
+    <!-- VISTA TREE: UDAF -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_udaf_tree">
+        <field name="name">udaf.tree</field>
+        <field name="model">ges.cat.cen.udaf</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="udaf" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="ambito_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: UDAF -->
+
+    <!-- VISTA PIVOT: UDAF -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_udaf_pivot">
+        <field name="name">udaf.tree</field>
+        <field name="model">ges.cat.cen.udaf</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="udaf">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="ambito_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: UDAF -->
+
+    <!-- MODELO: UDAF -->
+    <record model="ir.actions.act_window" id="action_ges_cat_cen_udaf">
+        <field name="name">UDAF</field>
+        <field name="res_model">ges.cat.cen.udaf</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: UDAF -->
+
+    <!-- MENÚ SECUNDARIO: UDAF -->
+    <menuitem name="UDAF" id="menu_ges_cat_cen_udaf" action="action_ges_cat_cen_udaf" parent="men_sec_ges_cat_cen"/>
+        
+    <!-- VISTA FORM: UNIDADCORDINADORA -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadcordinadora_form">
+        <field name="name">unidadcordinadora.form</field>
+        <field name="model">ges.cat.cen.unidadcordinadora</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="unidadcordinadora">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="udaf_id" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: UNIDADCORDINADORA -->
+
+    <!-- VISTA TREE: UNIDADCORDINADORA -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadcordinadora_tree">
+        <field name="name">unidadcordinadora.tree</field>
+        <field name="model">ges.cat.cen.unidadcordinadora</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="unidadcordinadora" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="udaf_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: UNIDADCORDINADORA -->
+
+    <!-- VISTA PIVOT: UNIDADCORDINADORA -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadcordinadora_pivot">
+        <field name="name">unidadcordinadora.tree</field>
+        <field name="model">ges.cat.cen.unidadcordinadora</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="unidadcordinadora">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="udaf_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: UNIDADCORDINADORA -->
+
+    <!-- MODELO: UNIDADCORDINADORA -->
+    <record model="ir.actions.act_window" id="action_ges_cat_cen_unidadcordinadora">
+        <field name="name">UNIDAD CORDINADORA</field>
+        <field name="res_model">ges.cat.cen.unidadcordinadora</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: UNIDADCORDINADORA -->
+
+    <!-- MENÚ SECUNDARIO: UNIDADCORDINADORA -->
+    <menuitem name="UNIDAD CORDINADORA" id="menu_ges_cat_cen_unidadcordinadora" action="action_ges_cat_cen_unidadcordinadora" parent="men_sec_ges_cat_cen"/>
+        
+    <!-- VISTA FORM: UNIDADGESTION -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadgestion_form">
+        <field name="name">unidadgestion.form</field>
+        <field name="model">ges.cat.cen.unidadgestion</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="unidadgestion">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="unidad_cordinadora_id" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: UNIDADGESTION -->
+
+    <!-- VISTA TREE: UNIDADGESTION -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadgestion_tree">
+        <field name="name">unidadgestion.tree</field>
+        <field name="model">ges.cat.cen.unidadgestion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="unidadgestion" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="unidad_cordinadora_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: UNIDADGESTION -->
+
+    <!-- VISTA PIVOT: UNIDADGESTION -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadgestion_pivot">
+        <field name="name">unidadgestion.tree</field>
+        <field name="model">ges.cat.cen.unidadgestion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="unidadgestion">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="unidad_cordinadora_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: UNIDADGESTION -->
+
+    <!-- MODELO: UNIDADGESTION -->
+    <record model="ir.actions.act_window" id="action_ges_cat_cen_unidadgestion">
+        <field name="name">UNIDAD GESTION</field>
+        <field name="res_model">ges.cat.cen.unidadgestion</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: UNIDADGESTION -->
+
+    <!-- MENÚ SECUNDARIO: UNIDADGESTION -->
+    <menuitem name="UNIDAD GESTION" id="menu_ges_cat_cen_unidadgestion" action="action_ges_cat_cen_unidadgestion" parent="men_sec_ges_cat_cen"/>
+        
+    <!-- VISTA FORM: UNIDADOPERATIVA -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadoperativa_form">
+        <field name="name">unidadoperativa.form</field>
+        <field name="model">ges.cat.cen.unidadoperativa</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="unidadoperativa">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="unidad_gestion_id" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: UNIDADOPERATIVA -->
+
+    <!-- VISTA TREE: UNIDADOPERATIVA -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadoperativa_tree">
+        <field name="name">unidadoperativa.tree</field>
+        <field name="model">ges.cat.cen.unidadoperativa</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="unidadoperativa" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="unidad_gestion_id"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: UNIDADOPERATIVA -->
+
+    <!-- VISTA PIVOT: UNIDADOPERATIVA -->
+    <record model="ir.ui.view" id="view_ges_cat_cen_unidadoperativa_pivot">
+        <field name="name">unidadoperativa.tree</field>
+        <field name="model">ges.cat.cen.unidadoperativa</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="unidadoperativa">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="unidad_gestion_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: UNIDADOPERATIVA -->
+
+    <!-- MODELO: UNIDADOPERATIVA -->
+    <record model="ir.actions.act_window" id="action_ges_cat_cen_unidadoperativa">
+        <field name="name">UNIDAD OPERATIVA</field>
+        <field name="res_model">ges.cat.cen.unidadoperativa</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: UNIDADOPERATIVA -->
+
+    <!-- MENÚ SECUNDARIO: UNIDADOPERATIVA -->
+    <menuitem name="UNIDAD OPERATIVA" id="menu_ges_cat_cen_unidadoperativa" action="action_ges_cat_cen_unidadoperativa" parent="men_sec_ges_cat_cen"/>
+        
+</odoo>

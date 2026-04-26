@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- VISTA FORM: PARTIDA -->
+    <record model="ir.ui.view" id="view_pre_partida_form">
+        <field name="name">partida.form</field>
+        <field name="model">pre.partida</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="partida">
+                <sheet>
+                    <div class="custom-form">
+                        <div class="dropdown-divider"></div>
+                        <div class="text-center">
+                            <img src="/web/binary/company_logo" alt="Logo" />
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="row justify-content-center">
+                            <div class="col-5 text-center">
+                                <field name="centro_gestor_id" style="width: 100%" options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}" force_save="1" select="1" placeholder="CENTRO GESTOR" />
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <h3 class="card-title text-center" style="margin: 10px 0; display: flow-root;">
+                            FORMULACIÓN PRESUPUESTARIA DE
+                            <field name="tipo_id" force_save="1" select="2"
+                                   options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"
+                                   placeholder="TIPO" style="max-width: 200px"/>
+                        </h3>
+                        <div class="dropdown-divider"></div>
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+                                <group>
+                                    <field name="codigo"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <group col="2" colspan="2">
+                            <group string="Programacion" colspan="2" attrs="{'invisible': ['|',('tipo_id', '=', 1), ('tipo_id', '=', False)]}">
+                                <field name="producto_institucional_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'required': [('tipo_id', '=', 2)]}" />
+                                <field name="proyecto_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'required': [('tipo_id', '=', 2)], 'invisible': [('producto_institucional_id', '=', False)]}" />
+                                <field name="actividad_id" domain="[('producto_institucional_id', '=', producto_institucional_id), ('proyecto_id', '=', proyecto_id)]" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'required': [('tipo_id', '=', 2)], 'invisible': [('proyecto_id', '=', False)]}" />
+                                <field name="obra_tarea_id" domain="[('actividad_id', '=', actividad_id)]" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'required': [('tipo_id', '=', 2)], 'invisible': [('actividad_id', '=', False)]}" />
+                            </group>
+                            <group colspan="2" attrs="{'invisible': [('proyecto_id', '!=', 1)]}">
+                                <field name="centro_costo" attrs="{'invisible': [('obra_tarea_id', '=', False)]}" />
+                                <field name="transferencia" attrs="{'invisible': [('obra_tarea_id', '=', False)]}" />
+                                <field name="comercializacion" attrs="{'invisible': [('obra_tarea_id', '=', False)]}" />
+                            </group>
+                            <group string="Fondo" colspan="2" attrs="{'invisible': [('tipo_id', '=', False)]}" >
+                                <field name="fuente_id" domain="[('tipo_id', '=', tipo_id)]" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'invisible': [('tipo_id', '=', False)]}" />
+                                <field name="organismo_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'invisible': [('fuente_id', '=', False)]}" />
+                            </group>
+                            <group string="Area funcional" colspan="2" attrs="{'invisible': [('organismo_id', '=', False)]}">
+                                <field name="region_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'invisible': [('organismo_id', '=', False)]}" />
+                                <field name="provincia_id" domain="[('region_id', '=', region_id)]" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'invisible': [('region_id', '=', False)]}" />
+                                <field name="canton_id" domain="[('provincia_id', '=', provincia_id)]" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'invisible': [('provincia_id', '=', False)]}" />
+                                <field name="parroquia_id" domain="[('canton_id', '=', canton_id)]" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" attrs="{'invisible': [('canton_id', '=', False)]}" />
+                            </group>
+                        </group>
+                        <div class="row">
+                            <div class="col-12">
+                                <separator string='Presupuestos' colspan="4"/>
+                                <field name="presupuesto_ids" colspan="4" nolabel="1" select="0"
+                                       context="{'tipo_id': tipo_id,
+                                                'centro_costo': centro_costo,
+                                                'proyecto_id': proyecto_id}"
+                                       attrs="{'readonly':[('parroquia_id', '=', False)]}"/>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PARTIDA -->
+
+    <!-- VISTA TREE: PARTIDA -->
+    <record model="ir.ui.view" id="view_pre_partida_tree">
+        <field name="name">partida.tree</field>
+        <field name="model">pre.partida</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Presupuesto">
+                <field name="presupuesto_ids_tree_view" />
+                <field name="valor_total" string="Total" sum="valor_total" invisible="1" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PARTIDA -->
+
+    <record id="pre_partida_search" model="ir.ui.view">
+        <field name="name">pre.partida.search</field>
+        <field name="model">pre.partida</field>
+        <field name="arch" type="xml">
+            <search string="Periodo centro gestor">
+                <filter string="Periodo presupuestario activo" name="periodo_id"
+                        domain="[('centro_gestor_id.periodo_id.activo', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- MODELO: PARTIDA -->
+    <record model="ir.actions.act_window" id="action_pre_partida">
+        <field name="name">PARTIDA</field>
+        <field name="res_model">pre.partida</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_periodo_id':1,
+                               'group_by':'tipo_id'}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+              Click to create
+            </p>
+        </field>
+    </record>
+    <!-- FIN MODELO: PARTIDA -->
+
+    <!-- VISTA FORM: PRESUPUESTO -->
+    <record model="ir.ui.view" id="view_pre_presupuesto_form">
+        <field name="name">presupuesto.form</field>
+        <field name="model">pre.presupuesto</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="presupuesto">
+                <field name="codigo" select="1" />
+                <field name="item_id" select="0" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" />
+                <field name="enlace_id" select="0" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" />
+                <field name="valor" select="0" />
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PRESUPUESTO -->
+
+    <!-- VISTA TREE: PRESUPUESTO -->
+    <record model="ir.ui.view" id="view_pre_presupuesto_tree">
+        <field name="name">presupuesto.tree</field>
+        <field name="model">pre.presupuesto</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="presupuesto" editable="bottom" limit="100" decoration-danger="valor == 0.0">
+                <field name="codigo" width="2"/>
+                <field name="dominio_item_id" invisible="1" />
+                <field name="item_id" width="8"
+                       options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                       domain="dominio_item_id"/>
+                <field name="enlace_id" width="8"
+                       options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"
+                       attrs="{'column_invisible':[('parent.tipo_id', '==', 1)]}"/>
+                <field name="valor" sum="Total" width="2"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PRESUPUESTO -->
+
+    <!-- MODELO: PRESUPUESTO -->
+    <record model="ir.actions.act_window" id="action_pre_presupuesto">
+        <field name="name">PRESUPUESTO</field>
+        <field name="res_model">pre.presupuesto</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PRESUPUESTO -->
+
+</odoo>

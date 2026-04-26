@@ -1,0 +1,322 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem name="ORDENES" id="men_sec_com" parent="men_pri_com" />
+
+
+    <!-- VISTA FORM: ORDEN -->
+    <record model="ir.ui.view" id="view_com_orden_form">
+        <field name="name">orden.form</field>
+        <field name="model">com.orden</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="orden">
+                <sheet>
+                    <group>
+                        <field name="codigo" />
+                        <field name="fecha" options="{'datepicker':{'maxDate':'now'}}"/>
+                        <field name="descripcion" />
+                        <field name="flag_tipo" invisible="1"/>
+                        <field name="tipo_producto_ids" widget="many2many_checkboxes" style="display: inline-flex" />
+                        <field name="certificacion_id" domain="[('tipo_presupuesto_id','=', 2)]" options="{'no_create': True, 'no_create_edit':True, 'no_open':True}" />
+                        <field name="certificado_ids"  options="{'no_create': True, 'no_open_edit': True, 'no_open': True}"> 
+                            <tree editable="bottom" decoration-danger="valor > valor_certificado or valor == 0" class="tree_no_open">
+                                <field name="certificado_id"  domain="[('presupuesto_id.item_id.transaccional', '=', True), ('certificacion_id', '=', parent.certificacion_id)]" options="{'no_create': True, 'no_open_edit': True, 'no_open': True}"/>
+                                <field name="valor_certificado" />
+                                <field name="valor" sum="Total" widget="monetary"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <notebook>
+                        <page string="Informe de necesidad">
+                            <group>
+                                <field name="informe" />
+                            </group>
+                        </page>
+                        <page string="TDRs">
+                            <group>
+                                <field name="tdrs" />
+                            </group>
+                        </page>
+                        <page string="Aprobación TDRs">
+                            <group>
+                                <field name="aprobacion" />
+                            </group>
+                        </page>
+                        <page string="Certificado">
+                            <group>
+                                <field name="certificado" />
+                            </group>
+                        </page>
+                        <page string="Cuadro Comparativo">
+                            <header>
+                                <button string="Agregar Proveedor" type="object" name="copiar" class="oe_edit_only oe_highlight" attrs="{'invisible':[('proveedor_id','!=',False)]}" />
+                                <button string="Terminar Ofertas" type="object" name="calcular_adjudicado" class="oe_edit_only oe_highlight" attrs="{'invisible':['|', ('proveedor_orden_ids','=',[]), ('proveedor_id','!=',False)]}" />
+                            </header>
+                            <separator string="Proveedores Participantes" />
+                            <field name="proveedor_orden_ids"  attrs="{'readonly': [('proveedor_id', '!=', False)]}" context="{'default_tipo_producto_ids': tipo_producto_ids}"/>
+                        </page>
+                        <page string="Solicitud PAP">
+                            <group>
+                                <field name="solicitud_pap" />
+                            </group>
+                        </page>
+                        <page string="Certificación PAP">
+                            <group>
+                                <field name="certificado_pap" />
+                            </group>
+                        </page>
+                        <page string="Solicitud CATE">
+                            <group>
+                                <field name="solicitud_cate" />
+                            </group>
+                        </page>
+                        <page string="Certificación CATE">
+                            <group>
+                                <field name="certificado_cate" />
+                            </group>
+                        </page>
+                        <page string="Solicitud de CP">
+                            <group>
+                                <field name="solicitud_cp" />
+                            </group>
+                        </page>
+                        <page string="Certificación CP">
+                            <group>
+                                <field name="certificado_cp" />
+                            </group>
+                        </page>
+                        <page string="Objeto de Contratación">
+                            <group col="4" colspan="2">
+                                <field name="condicion_pago_id" select="0" />
+                                <field name="plazo_ejecucion_id" select="0" />
+                                <field name="modalidad_ejecucion_id" select="0" />
+                                <field name="objeto" />
+                            </group>
+                            <group>
+                                <field name="proveedor_id" options="{'no_create': True, 'no_open_edit': True, 'no_open': True}"/>
+                                <field name="fecha_entrega" readonly="1"/>
+                            </group>
+                            <field name="proveedor_orden_detalle_ids" readonly="1" options="{'no_create': True, 'no_open_edit': True, 'no_open': True}"/>
+                            <group class="oe_subtotal_footer oe_inline">
+                                <field name="subtotal_cero" select="0" />
+                                <field name="subtotal_impuesto" select="0" />
+                                <field name="iva" select="0" />
+                                <field name="total" select="0" />
+                            </group>
+                            <group string="Detalles Adicionales" class="oe_inline" style="min-width: 70%">
+                                <field name="anticipo" select="0" />
+                                <field name="calidad" select="0" />
+                                <field name="notas" />
+                            </group>
+                        </page>
+                        <page string="Emisión"></page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: ORDEN -->
+
+    <!-- VISTA TREE: ORDEN -->
+    <record model="ir.ui.view" id="view_com_orden_tree">
+        <field name="name">orden.tree</field>
+        <field name="model">com.orden</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="orden">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="fecha" />
+                <field name="tipo_producto_ids" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: ORDEN -->
+    <!-- VISTA KANBAN: ORDEN -->
+    <record model="ir.ui.view" id="view_com_orden_kanban">
+        <field name="name">orden.kanban</field>
+        <field name="model">com.orden</field>
+        <field name="type">kanban</field>
+        <field name="arch" type="xml">
+            <kanban string="orden" default_group_by="state" group_create="false" quick_create="false" default_order="fecha asc">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="fecha" />
+                <field name="tipo_producto_ids" />
+                <field name="proveedor_adjudicado_id"/>
+                <field name="total"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <t class="o_kanban_record_title">
+                                    Código: <strong t-esc="record.codigo.value" />
+                                    <br />
+                                    Descripción: <strong t-esc="record.descripcion.value" />
+                                    <br />
+                                </t>
+                                <br />
+                                Fecha: <t t-esc="record.fecha.value" />
+                                <br />
+                                Adjudicado: <t t-esc="record.proveedor_adjudicado_id.value" />
+                                <br />
+                                Valor: <t t-esc="record.total.value" />
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!-- FIN VISTA KANVAN: ORDEN -->
+    <!-- VISTA PIVOT: ORDEN -->
+    <record model="ir.ui.view" id="view_com_orden_pivot">
+        <field name="name">orden.tree</field>
+        <field name="model">com.orden</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="orden">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="fecha" />
+                <field name="tipo_producto_ids" />
+                <field name="condicion_pago_id" />
+                <field name="plazo_ejecucion_id" />
+                <field name="modalidad_ejecucion_id" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: ORDEN -->
+
+    <!-- MODELO: ORDEN -->
+    <record model="ir.actions.act_window" id="action_com_orden">
+        <field name="name">ORDEN</field>
+        <field name="res_model">com.orden</field>
+        <field name="view_mode">kanban,tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: ORDEN -->
+
+    <!-- MENÚ SECUNDARIO: ORDEN -->
+    <menuitem name="ORDEN" id="menu_com_orden" action="action_com_orden" parent="men_sec_com" />
+
+    <!-- VISTA FORM: PLAZOEJECUCION -->
+    <record model="ir.ui.view" id="view_com_plazoejecucion_form">
+        <field name="name">plazoejecucion.form</field>
+        <field name="model">com.plazoejecucion</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="plazoejecucion">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="descripcion" select="2" />
+                    <field name="estado" select="0" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PLAZOEJECUCION -->
+
+    <!-- VISTA TREE: PLAZOEJECUCION -->
+    <record model="ir.ui.view" id="view_com_plazoejecucion_tree">
+        <field name="name">plazoejecucion.tree</field>
+        <field name="model">com.plazoejecucion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="plazoejecucion" editable="top">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="estado" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PLAZOEJECUCION -->
+
+    <!-- VISTA PIVOT: PLAZOEJECUCION -->
+    <record model="ir.ui.view" id="view_com_plazoejecucion_pivot">
+        <field name="name">plazoejecucion.tree</field>
+        <field name="model">com.plazoejecucion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="plazoejecucion">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="estado" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PLAZOEJECUCION -->
+
+    <!-- MODELO: PLAZOEJECUCION -->
+    <record model="ir.actions.act_window" id="action_com_plazoejecucion">
+        <field name="name">PLAZO EJECUCION</field>
+        <field name="res_model">com.plazoejecucion</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PLAZOEJECUCION -->
+
+    <!-- MENÚ SECUNDARIO: PLAZOEJECUCION -->
+    <menuitem name="PLAZO DE EJECUCION" id="menu_com_plazoejecucion" action="action_com_plazoejecucion" parent="men_sec_com" />
+
+    <!-- VISTA FORM: CONDICIONPAGO -->
+    <record model="ir.ui.view" id="view_com_condicionpago_form">
+        <field name="name">condicionpago.form</field>
+        <field name="model">com.condicionpago</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="condicionpago">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="descripcion" select="2" />
+                    <field name="estado" select="0" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CONDICIONPAGO -->
+
+    <!-- VISTA TREE: CONDICIONPAGO -->
+    <record model="ir.ui.view" id="view_com_condicionpago_tree">
+        <field name="name">condicionpago.tree</field>
+        <field name="model">com.condicionpago</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="condicionpago" editable="top">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="estado" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CONDICIONPAGO -->
+
+    <!-- VISTA PIVOT: CONDICIONPAGO -->
+    <record model="ir.ui.view" id="view_com_condicionpago_pivot">
+        <field name="name">condicionpago.tree</field>
+        <field name="model">com.condicionpago</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="condicionpago">
+                <field name="codigo" />
+                <field name="descripcion" />
+                <field name="estado" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: CONDICIONPAGO -->
+
+    <!-- MODELO: CONDICIONPAGO -->
+    <record model="ir.actions.act_window" id="action_com_condicionpago">
+        <field name="name">CONDICION PAGO</field>
+        <field name="res_model">com.condicionpago</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: CONDICIONPAGO -->
+
+    <!-- MENÚ SECUNDARIO: CONDICIONPAGO -->
+    <menuitem name="CONDICION DE PAGO" id="menu_com_condicionpago" action="action_com_condicionpago" parent="men_sec_com" />
+
+
+</odoo>

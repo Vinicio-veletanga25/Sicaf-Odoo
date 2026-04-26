@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<odoo>
+    <!-- VISTA FORM: NACIONALIDADINDIGENA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_nacionalidad_form">
+        <field name="name">nacionalidad.form</field>
+        <field name="model">ges.rrhh.nacionalidad</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="nacionalidad">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="descripcion" select="2" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: NACIONALIDADINDIGENA -->
+
+    <!-- VISTA TREE: NACIONALIDADINDIGENA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_nacionalidad_tree">
+        <field name="name">nacionalidad.tree</field>
+        <field name="model">ges.rrhh.nacionalidad</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="nacionalidad">
+                <field name="codigo" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: NACIONALIDADINDIGENA -->
+
+    <!-- VISTA PIVOT: NACIONALIDADINDIGENA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_nacionalidad_pivot">
+        <field name="name">nacionalidad.tree</field>
+        <field name="model">ges.rrhh.nacionalidad</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="nacionalidad">
+                <field name="codigo" />
+                <field name="descripcion" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: NACIONALIDADINDIGENA -->
+
+    <!-- MODELO: NACIONALIDADINDIGENA -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_nacionalidad">
+        <field name="name">NACIONALIDAD</field>
+        <field name="res_model">ges.rrhh.nacionalidad</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: NACIONALIDADINDIGENA -->
+
+    <!-- MENÚ SECUNDARIO: NACIONALIDADINDIGENA -->
+    <menuitem name="NACIONALIDAD" id="menu_ges_rrhh_nacionalidad" action="action_ges_rrhh_nacionalidad" parent="men_sec_ges_rrhh"/>
+</odoo>

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem id="men_sec_con_gas" name="PARAMETROS" parent="men_pri_con_gas" />
+
+    <!-- VISTA FORM: ANIOEJERCICIO -->
+    <record model="ir.ui.view" id="view_con_gas_anioejercicio_form">
+        <field name="name">anioejercicio.form</field>
+        <field name="model">con.gas.anioejercicio</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="anioejercicio">
+                <group col="4" colspan="2">
+                    <field name="ejercicio" select="1" />
+                    <separator string="Descripción" colspan="4" />
+                    <field name="descripcion" colspan="4" nolabel="1" select="2" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: ANIOEJERCICIO -->
+
+    <!-- VISTA TREE: ANIOEJERCICIO -->
+    <record model="ir.ui.view" id="view_con_gas_anioejercicio_tree">
+        <field name="name">anioejercicio.tree</field>
+        <field name="model">con.gas.anioejercicio</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="anioejercicio" editable="top">
+                <field name="ejercicio" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: ANIOEJERCICIO -->
+
+    <!-- MODELO: ANIOEJERCICIO -->
+    <record model="ir.actions.act_window" id="action_con_gas_anioejercicio">
+        <field name="name">AÑO EJERCICIO</field>
+        <field name="res_model">con.gas.anioejercicio</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- FIN MODELO: ANIOEJERCICIO -->
+
+    <!-- MENÚ SECUNDARIO: ANIOEJERCICIO -->
+    <menuitem id="menu_con_gas_anioejercicio" name="AÑO EJERCICIO" action="action_con_gas_anioejercicio" parent="men_sec_con_gas" />
+
+    <!-- VISTA FORM: CLASEREGISTRO -->
+    <record model="ir.ui.view" id="view_con_gas_claseregistro_form">
+        <field name="name">claseregistro.form</field>
+        <field name="model">con.gas.claseregistro</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="claseregistro">
+                <group col="4" colspan="2">
+                    <field name="clase_registro" select="1" />
+                    <field name="descripcion" colspan="4" nolabel="1" select="2" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CLASEREGISTRO -->
+
+    <!-- VISTA TREE: CLASEREGISTRO -->
+    <record model="ir.ui.view" id="view_con_gas_claseregistro_tree">
+        <field name="name">claseregistro.tree</field>
+        <field name="model">con.gas.claseregistro</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="claseregistro" editable="top">
+                <field name="clase_registro" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CLASEREGISTRO -->
+
+    <!-- MODELO: CLASEREGISTRO -->
+    <record model="ir.actions.act_window" id="action_con_gas_claseregistro">
+        <field name="name">CLASE REGISTRO</field>
+        <field name="res_model">con.gas.claseregistro</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- FIN MODELO: CLASEREGISTRO -->
+
+    <!-- MENÚ SECUNDARIO: CLASEREGISTRO -->
+    <menuitem id="menu_con_gas_claseregistro" name="CLASE REGISTRO" action="action_con_gas_claseregistro" parent="men_sec_con_gas" />
+
+    <!-- VISTA FORM: CLASEMODIFICACION -->
+    <record model="ir.ui.view" id="view_con_gas_clasemodificacion_form">
+        <field name="name">clasemodificacion.form</field>
+        <field name="model">con.gas.clasemodificacion</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="clasemodificacion">
+                <group col="4" colspan="2">
+                    <field name="clase_modificacion" select="1" />
+                    <separator string="Descripción" colspan="4" />
+                    <field name="descripcion" colspan="4" nolabel="1" select="2" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CLASEMODIFICACION -->
+
+    <!-- VISTA TREE: CLASEMODIFICACION -->
+    <record model="ir.ui.view" id="view_con_gas_clasemodificacion_tree">
+        <field name="name">clasemodificacion.tree</field>
+        <field name="model">con.gas.clasemodificacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="clasemodificacion" editable="top">
+                <field name="clase_modificacion" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CLASEMODIFICACION -->
+
+    <!-- VISTA PIVOT: CLASEMODIFICACION -->
+    <record model="ir.ui.view" id="view_con_gas_clasemodificacion_pivot">
+        <field name="name">clasemodificacion.tree</field>
+        <field name="model">con.gas.clasemodificacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="clasemodificacion">
+                <field name="clase_modificacion" />
+                <field name="descripcion" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: CLASEMODIFICACION -->
+
+    <!-- MODELO: CLASEMODIFICACION -->
+    <record model="ir.actions.act_window" id="action_con_gas_clasemodificacion">
+        <field name="name">CLASE MODIFICACION</field>
+        <field name="res_model">con.gas.clasemodificacion</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: CLASEMODIFICACION -->
+
+    <!-- MENÚ SECUNDARIO: CLASEMODIFICACION -->
+    <menuitem id="menu_con_gas_clasemodificacion" name="CLASE MODIFICACION" action="action_con_gas_clasemodificacion" parent="men_sec_con_gas" />
+
+    <!-- VISTA FORM: CLASEGASTO -->
+    <record model="ir.ui.view" id="view_con_gas_clasegasto_form">
+        <field name="name">clasegasto.form</field>
+        <field name="model">con.gas.clasegasto</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="clasegasto">
+                <group col="4" colspan="2">
+                    <field name="clase_gasto" select="1" />
+                    <field name="descripcion" colspan="4" nolabel="1" select="2" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CLASEGASTO -->
+
+    <!-- VISTA TREE: CLASEGASTO -->
+    <record model="ir.ui.view" id="view_con_gas_clasegasto_tree">
+        <field name="name">clasegasto.tree</field>
+        <field name="model">con.gas.clasegasto</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="clasegasto" editable="top">
+                <field name="clase_gasto" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CLASEGASTO -->
+
+    <!-- VISTA PIVOT: CLASEGASTO -->
+    <record model="ir.ui.view" id="view_con_gas_clasegasto_pivot">
+        <field name="name">clasegasto.tree</field>
+        <field name="model">con.gas.clasegasto</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="clasegasto">
+                <field name="clase_gasto" />
+                <field name="descripcion" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: CLASEGASTO -->
+
+    <!-- MODELO: CLASEGASTO -->
+    <record model="ir.actions.act_window" id="action_con_gas_clasegasto">
+        <field name="name">CLASE GASTO</field>
+        <field name="res_model">con.gas.clasegasto</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- FIN MODELO: CLASEGASTO -->
+
+    <!-- MENÚ SECUNDARIO: CLASEGASTO -->
+    <menuitem name="CLASE GASTO" id="menu_con_gas_clasegasto" action="action_con_gas_clasegasto" parent="men_sec_con_gas" />
+
+
+    <!-- VISTA FORM: CLASERMG -->
+    <record model="ir.ui.view" id="view_con_gas_clasermg_form">
+        <field name="name">clasermg.form</field>
+        <field name="model">con.gas.clasermg</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="clasermg">
+                <group col="4" colspan="2">
+                    <field name="anio_ejercicio_ids" widget="many2many_tags" options="{'no_create_edit': True}" />
+                    <field name="clase_registro_id" colspan="4" select="0" />
+                    <field name="clase_modificacion_id" colspan="4" select="0" />
+                    <field name="clase_gasto_id" colspan="4" select="0" />
+                    <separator string="Descripción" colspan="4" />
+                    <field name="descripcion" colspan="4" nolabel="1" select="2" />
+                    <field name="restrictiva" select="0" />
+                    <field name="comportamiento" select="0" />
+                    <field name="certifica_fondos" select="0" />
+                    <field name="transferencia_gad" select="0" />
+                    <field name="aprueba_autoridad" select="0" />
+                    <field name="control_ingresos" select="0" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CLASERMG -->
+
+    <!-- VISTA TREE: CLASERMG -->
+    <record model="ir.ui.view" id="view_con_gas_clasermg_tree">
+        <field name="name">clasermg.tree</field>
+        <field name="model">con.gas.clasermg</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="clasermg">
+                <field name="anio_ejercicio_ids" widget="many2many_tags" options="{'no_create_edit': True}" />
+                <field name="clase_registro_id" colspan="4" nolabel="1" select="0" on_change="compute_descripcion"/>
+                <field name="clase_modificacion_id" colspan="4" nolabel="1" select="0" on_change="compute_descripcion"/>
+                <field name="clase_gasto_id" colspan="4" nolabel="1" select="0" on_change="compute_descripcion"/>
+                <field name="descripcion" />
+                <field name="restrictiva" />
+                <field name="comportamiento" />
+                <field name="certifica_fondos" />
+                <field name="transferencia_gad" />
+                <field name="aprueba_autoridad" />
+                <field name="control_ingresos" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CLASERMG -->
+
+    <!-- MODELO: CLASERMG -->
+    <record model="ir.actions.act_window" id="action_con_gas_clasermg">
+        <field name="name">CLASE REGISTRO MODIFICACION GASTO</field>
+        <field name="res_model">con.gas.clasermg</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- FIN MODELO: CLASERMG -->
+
+    <!-- MENÚ SECUNDARIO: CLASERMG -->
+    <menuitem name="CLASE REGISTRO MODIFICACION GASTO" id="menu_con_gas_clasermg" action="action_con_gas_clasermg" parent="men_sec_con_gas" />
+</odoo>

@@ -1,0 +1,203 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- MENÚ PRINCIPAL -->
+    <menuitem name="FACTURACION" id="men_pri_fel"/>
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem name="MENU FACTURA" id="men_sec_fel" parent="men_pri_fel"/>
+
+
+    <!-- VISTA FORM: FACTURACABECERA -->
+    <record model="ir.ui.view" id="view_fel_facturacabecera_form">
+        <field name="name">facturacabecera.form</field>
+        <field name="model">fel.facturacabecera</field>
+        <field name="arch" type="xml">
+            <form string="facturacabecera">
+            <group col="4" colspan="2">
+                <field name="cedula" select="1"/>
+                <field name="nombre" select="2"/>
+                <field name="fecha" select="0"/>
+                <separator string='Detalles' colspan="4"/>
+            </group>
+                <field name="detalle_ids" colspan="4" nolabel="1" select="0"/>
+                <group class="oe_subtotal_footer">
+                <field name="iva" select="0"/>
+                <field name="subtotal" select="0"/>
+                <field name="total" select="0"/>
+                </group>
+           
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: FACTURACABECERA -->
+
+    <!-- VISTA TREE: FACTURACABECERA -->
+    <record model="ir.ui.view" id="view_fel_facturacabecera_tree">
+        <field name="name">facturacabecera.tree</field>
+        <field name="model">fel.facturacabecera</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="facturacabecera">
+                <field name="cedula"/>
+                <field name="nombre"/>
+                <field name="fecha"/>
+                <field name="total"/>
+                <field name="iva"/>
+                <field name="subtotal"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: FACTURACABECERA -->
+
+    <!-- VISTA PIVOT: FACTURACABECERA -->
+    <record model="ir.ui.view" id="view_fel_facturacabecera_pivot">
+        <field name="name">facturacabecera.tree</field>
+        <field name="model">fel.facturacabecera</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="facturacabecera">
+                <field name="cedula"/>
+                <field name="nombre"/>
+                <field name="fecha"/>
+                <field name="total"/>
+                <field name="iva"/>
+                <field name="subtotal"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: FACTURACABECERA -->
+
+    <!-- MODELO: FACTURACABECERA -->
+    <record model="ir.actions.act_window" id="action_fel_facturacabecera">
+        <field name="name">FACTURACABECERA</field>
+        <field name="res_model">fel.facturacabecera</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: FACTURACABECERA -->
+
+    <!-- MENÚ SECUNDARIO: FACTURACABECERA -->
+    <menuitem name="FACTURACION" id="menu_fel_facturacabecera" action="action_fel_facturacabecera" parent="men_sec_fel"/>
+        
+    <!-- VISTA FORM: FACTURADETALLE -->
+    <record model="ir.ui.view" id="view_fel_facturadetalle_form">
+        <field name="name">facturadetalle.form</field>
+        <field name="model">fel.facturadetalle</field>
+        <field name="arch" type="xml">
+            <form string="facturadetalle">
+            <group col="4" colspan="2">
+                <field name="producto_id" select="0"/>
+                <field name="cantidad" select="1"/>
+                <field name="subtotal" select="2"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: FACTURADETALLE -->
+
+    <!-- VISTA TREE: FACTURADETALLE -->
+    <record model="ir.ui.view" id="view_fel_facturadetalle_tree">
+        <field name="name">facturadetalle.tree</field>
+        <field name="model">fel.facturadetalle</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="facturadetalle" editable="bottom">
+                <field name="producto_id" select="0"/>
+                <field name="valor" select="0"/>
+                <field name="cantidad"/>
+                <field name="subtotal"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: FACTURADETALLE -->
+
+    <!-- VISTA PIVOT: FACTURADETALLE -->
+    <record model="ir.ui.view" id="view_fel_facturadetalle_pivot">
+        <field name="name">facturadetalle.tree</field>
+        <field name="model">fel.facturadetalle</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="facturadetalle">
+                <field name="producto_id"/>
+                <field name="valor" select="0"/>
+                <field name="cantidad"/>
+                <field name="subtotal"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: FACTURADETALLE -->
+
+    <!-- MODELO: FACTURADETALLE -->
+    <record model="ir.actions.act_window" id="action_fel_facturadetalle">
+        <field name="name">FACTURADETALLE</field>
+        <field name="res_model">fel.facturadetalle</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: FACTURADETALLE -->
+
+    <!-- MENÚ SECUNDARIO: FACTURADETALLE 
+    <menuitem name="FACTURADETALLE" id="menu_fel_facturadetalle" action="action_fel_facturadetalle" parent="men_sec_fel"/>-->
+        
+    <!-- VISTA FORM: PRODUCTOS -->
+    <record model="ir.ui.view" id="view_fel_productos_form">
+        <field name="name">productos.form</field>
+        <field name="model">fel.productos</field>
+        <field name="arch" type="xml">
+            <form string="productos">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="stock" select="0"/>
+                <field name="valor" select="0"/>
+                <field name="estado" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PRODUCTOS -->
+
+    <!-- VISTA TREE: PRODUCTOS -->
+    <record model="ir.ui.view" id="view_fel_productos_tree">
+        <field name="name">productos.tree</field>
+        <field name="model">fel.productos</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="productos" editable="top">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="stock"/>
+                <field name="valor" select="0"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PRODUCTOS -->
+
+    <!-- VISTA PIVOT: PRODUCTOS -->
+    <record model="ir.ui.view" id="view_fel_productos_pivot">
+        <field name="name">productos.tree</field>
+        <field name="model">fel.productos</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="productos">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="stock"/>
+                <field name="valor" select="0"/>
+                <field name="estado"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PRODUCTOS -->
+
+    <!-- MODELO: PRODUCTOS -->
+    <record model="ir.actions.act_window" id="action_fel_productos">
+        <field name="name">PRODUCTOS</field>
+        <field name="res_model">fel.productos</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PRODUCTOS -->
+
+    <!-- MENÚ SECUNDARIO: PRODUCTOS -->
+    <menuitem name="PRODUCTOS" id="menu_fel_productos" action="action_fel_productos" parent="men_sec_fel"/>
+        
+</odoo>

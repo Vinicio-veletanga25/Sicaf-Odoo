@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- VISTA FORM: PATENTE -->
+    <record model="ir.ui.view" id="view_ges_rrhh_patente_form">
+        <field name="name">patente.form</field>
+        <field name="model">ges.rrhh.patente</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="patente">
+                <group col="2">
+                    <group>
+                        <field name="codigo" />
+                    </group>
+                </group>
+                <group>
+                    <group colspan="2">
+                        <field name="descripcion"></field>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PUBLICACIÓN -->
+
+    <!-- VISTA TREE: PUBLICACIÓN -->
+    <record model="ir.ui.view" id="view_ges_rrhh_patente_tree">
+        <field name="name">patente.tree</field>
+        <field name="model">ges.rrhh.patente</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="patente">
+                <field name="codigo" select="0" />
+                <field name="descripcion" select="0" />
+                <!-- <field name="empleado_codigo" /> -->
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PUBLICACIÓN -->
+
+    <!-- VISTA PIVOT: PUBLICACIÓN -->
+    <!-- <record model="ir.ui.view" id="view_ges_rrhh_patente_pivot">
+        <field name="name">patente.tree</field>
+        <field name="model">ges.rrhh.patente</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="patente">
+                <field name="nivel" select="0" />
+                <field name="titulo" select="0" />
+                <field name="area_conocimiento" select="0" />
+                <field name="numero_registro" select="0" />
+                <field name="institucion" select="0" />
+                <field name="pais" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                <field name="anios" select="0" />
+                <field name="semestre" select="0" />
+            </pivot>
+        </field>
+    </record> -->
+    <!-- FIN VISTA PIVOT: PUBLICACIÓN -->
+
+    <!-- MODELO: PUBLICACIÓN -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_patente">
+        <field name="name">PUBLICACIÓN</field>
+        <field name="res_model">ges.rrhh.patente</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PUBLICACIÓN -->
+
+    <!-- MENÚ SECUNDARIO: PUBLICACIÓN -->
+    <!-- <menuitem name="PUBLICACIÓN" id="menu_ges_rrhh_patente" action="action_ges_rrhh_patente" parent="men_sec_ges_rrhh" /> -->
+</odoo>

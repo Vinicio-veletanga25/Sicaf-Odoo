@@ -1,0 +1,638 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- VISTA FORM: REFORMA -->
+    <record id="view_pre_reforma_form" model="ir.ui.view">
+        <field name="name">reforma.form</field>
+        <field name="model">pre.reforma</field>
+        <field name="arch" type="xml">
+            <form string="Agregar presupuesto">
+                <field name="reformar_id" invisible="1"/>
+                <field name="is_tipo_egr" invisible="1"/>
+                <field name="es_incremento" invisible="1" force_save="1"/>
+                <field name="is_tra_int" invisible="1"/>
+                <field name="is_tra_ext" invisible="1"/>
+                <field name="is_tra_sca" invisible="1"/>
+                <field name="is_tra_scn" invisible="1"/>
+                <field name="is_tra_rc" invisible="1"/>
+                <field name="presupuesto_id" invisible="1"/>
+                <field name="bloquear_incremento" invisible="1"/>
+                <field name="bloquear_disminucion" invisible="1"/>
+                <div id="detalle-reforma" class="container custom-form custom_modal">
+                    <div class="dropdown-divider"></div>
+                    <div attrs="{'invisible': [('is_tipo_egr', '=', False)]}">
+                        <div attrs="{'invisible': [('is_tra_int', '=', True)]}">
+                            <div class="row">
+                                 <div class="col-12" style="padding: 0 20px">
+                                     <group>
+                                         <field name="producto_institucional_id"
+                                                attrs="{'required': [('is_tipo_egr', '=', True)]}"
+                                                domain="[('id', '=', None)]" string="Producto"
+                                                options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" />
+                                     </group>
+                                 </div>
+                             </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="row">
+                                 <div class="col-4">
+                                     <span class="o_form_label" style="padding-left: 4px"> Proyecto </span>
+                                     <div class="dropdown-divider"></div>
+                                     <field name="proyecto_id"
+                                            attrs="{'required': [('is_tipo_egr', '=', True)]}"
+                                            domain="[('id', '=', None)]" style="width: 100%"
+                                            options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                                </div>
+                                 <div class="col-4">
+                                     <span class="o_form_label" style="padding-left: 4px"> Actividad </span>
+                                     <div class="dropdown-divider"></div>
+                                     <field name="actividad_id"
+                                            attrs="{'required': [('is_tipo_egr', '=', True)]}"
+                                            domain="[('id', '=', None)]" style="width: 100%"
+                                            options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" />
+                                 </div>
+                                 <div class="col-4">
+                                     <span class="o_form_label" style="padding-left: 4px"> Obra y Tarea </span>
+                                     <div class="dropdown-divider"></div>
+                                     <field name="obra_tarea_id"
+                                            attrs="{'required': [('is_tipo_egr', '=', True)]}"
+                                            domain="[('id', '=', None)]" style="width: 100%"
+                                            options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                </div>
+                             </div>
+                        </div>
+                        <div attrs="{'invisible': [('is_tra_int', '=', False)]}">
+                            <div class="row">
+                                 <div class="col-12" style="padding: 0 20px">
+                                     <group>
+                                         <field name="obra_tarea_id"
+                                                attrs="{'required': [('is_tipo_egr', '=', True)]}"
+                                                domain="[('id', '=', None)]" string="Obra y Tarea"
+                                                options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}" />
+                                     </group>
+                                 </div>
+                             </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                    </div>
+                    <div class="card-header" attrs="{'invisible': ['|', ('is_tipo_egr', '=', False),
+                                                                        ('obra_tarea_id', '!=', False)]}">
+                        <strong> FONDO </strong>
+                     </div>
+                    <div class="row" attrs="{'invisible': [('is_tipo_egr', '=', True),
+                                                            ('obra_tarea_id', '=', False)]}">
+                         <div class="col-6" style="padding: 0 20px">
+                             <group>
+                                <field name="fuente_id"
+                                       domain="[('id', '=', None)]"
+                                       options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                             </group>
+                         </div>
+                         <div class="col-6" style="padding: 0 20px">
+                             <group>
+                                <field name="organismo_id" string="Organismo"
+                                       domain="[('id', '=', None)]"
+                                       options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                            </group>
+                         </div>
+                     </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="card-header" attrs="{'invisible': [('organismo_id', '!=', False)]}">
+                         <strong> AREA FUNCIONAL </strong>
+                     </div>
+                    <div class="row" attrs="{'invisible': [('organismo_id', '=', False)]}">
+                         <div class="col-3">
+                             <span class="o_form_label" style="padding-left: 4px"> Region </span>
+                             <div class="dropdown-divider"></div>
+                             <field name="region_id" style="width: 100%"
+                                    domain="[('id', '=', None)]"
+                                    options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                         </div>
+                         <div class="col-3">
+                             <span class="o_form_label" style="padding-left: 4px"> Provincia </span>
+                             <div class="dropdown-divider"></div>
+                             <field name="provincia_id" style="width: 100%"
+                                    domain="[('id', '=', None)]"
+                                    options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                        </div>
+                         <div class="col-3">
+                             <span class="o_form_label" style="padding-left: 4px"> Canton </span>
+                             <div class="dropdown-divider"></div>
+                             <field name="canton_id" style="width: 100%"
+                                    domain="[('id', '=', None)]"
+                                    options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                         </div>
+                         <div class="col-3">
+                             <span class="o_form_label" style="padding-left: 4px"> Parroquia </span>
+                             <div class="dropdown-divider"></div>
+                             <field name="parroquia_id" style="width: 100%"
+                                    domain="[('id', '=', None)]"
+                                    options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="row">
+                         <div class="col-9">
+                             <div class="card-header">
+                                 <strong> ITEM PRESUPUESTARIO </strong>
+                             </div>
+                             <div class="col-12" attrs="{'invisible': [('parroquia_id', '=', False)]}" style="padding: 0">
+                                 <div class="col-12" style="padding: 0 4px">
+                                     <group>
+                                        <field name="item_id"
+                                               domain="[('id', '=', None)]"
+                                               options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                                     </group>
+                                 </div>
+                                 <div attrs="{'invisible': [('is_tipo_egr', '=', False)]}">
+                                     <div class="dropdown-divider"></div>
+                                     <div class="col-12" style="padding: 0 4px">
+                                         <group>
+                                            <field name="enlace_id" readonly="1" options="{'no_open':True}"/>
+                                         </group>
+                                     </div>
+                                 </div>
+                                 <div class="dropdown-divider"></div>
+                                 <div class="col-12" style="padding: 0 4px">
+                                     <group>
+                                         <field name="saldo_comprometer" string="Saldo"/>
+                                     </group>
+                                 </div>
+                             </div>
+                         </div>
+                         <div class="col-3">
+                             <div class="card-header" attrs="{'invisible': [('parroquia_id', '!=', False)]}">
+                                 <strong> VALOR </strong>
+                             </div>
+                             <div class="col-12" style="padding: 0" attrs="{'invisible': [('parroquia_id', '=', False)]}">
+                                 <div attrs="{'invisible': [('is_tra_int', '=', False), ('is_tra_ext', '=', False)]}">
+                                     <div class="card-header">
+                                     <strong> INCREMENTO </strong>
+                                 </div>
+                                     <div class="col-12" style="padding: 0 12px">
+                                     <field name="valor_incremento" style="width: 100%"
+                                            attrs="{'invisible':[('item_id', '=', False)],
+                                                    'readonly':[('bloquear_incremento', '!=', False)]}" />
+                                 </div>
+                                     <div class="dropdown-divider"></div>
+                                 </div>
+                                 <div attrs="{'invisible': [('is_tra_int', '=', False), ('is_tra_ext', '=', False)]}">
+                                     <div class="card-header">
+                                         <strong> DISMINUCION </strong>
+                                     </div>
+                                     <div class="col-12" style="padding: 0 12px">
+                                         <field name="valor_disminucion" style="width: 100%"
+                                                attrs="{'invisible':[('item_id', '=', False)],
+                                                        'readonly':[('bloquear_disminucion', '!=', False)]}"/>
+                                     </div>
+                                     <div class="dropdown-divider"></div>
+                                 </div>
+                                 <div attrs="{'invisible': ['|', ('is_tra_int', '=', True),('is_tra_ext', '=', True)]}">
+                                     <div class="card-header">
+                                         <strong> VALOR </strong>
+                                     </div>
+                                     <div class="col-12" style="padding: 0 12px">
+                                         <field name="valor_reforma" style="width: 100%"
+                                                attrs="{'invisible':[('item_id', '=', False)]}" force_save="1"/>
+                                     </div>
+                                     <div class="dropdown-divider"></div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                    <div class="dropdown-divider"></div>
+                 </div>
+                <script type="text/javascript">
+                    cambiarModalInline("ADD Presupuesto");
+                </script>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: REFORMA -->
+        
+    <!-- VISTA: REFORMAR -->
+    <record id="view_pre_reformar_form" model="ir.ui.view" >
+        <field name="name">reformar.form</field>
+        <field name="model">pre.reformar</field>
+        <field name="arch" type="xml">
+            <form string="Reforma">
+                <header>
+                    <button name="cambiar_solicitado" string="Solicitar" states="registrado"  class="oe_highlight"
+                            type="object"></button>
+                    <button name="cambiar_aprobado" string="Aprobar" states="solicitado" class="oe_highlight" type="object"
+                            confirm="Esta seguro que desea aprobar la reforma presupeustaria?"></button>
+                    <field name="state" widget="statusbar" statusbar_visible="registrado,solicitado,aprobado" />
+                </header>
+                <field name="is_editar" invisible="1"/>
+                <field name="is_tipo_egr" invisible="1"/>
+                <field name="cod_tipo_ing" invisible="1"/>
+                <field name="cod_tipo_egr" invisible="1"/>
+                <field name="valor_total" invisible="1"/>
+
+                <!-- agrega los tipos de transacciones -->
+                <field name="is_tra_int" invisible="1"/>
+                <field name="is_tra_ext" invisible="1"/>
+                <field name="is_tra_sca" invisible="1"/>
+                <field name="is_tra_scn" invisible="1"/>
+                <field name="is_tra_rc" invisible="1"/>
+                <sheet>
+                    <div class="custom-form">
+                        <div class="dropdown-divider"></div>
+                        <div class="text-center">
+                            <img src="/web/binary/company_logo" alt="Logo" />
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="row justify-content-center">
+                            <div class="col-5 text-center">
+                                <field name="centro_gestor_id" style="width: 100%" placeholder="CENTRO GESTOR"
+                                       options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <h3 class="card-title text-center" style="margin: 10px 0;">
+                            REFORMA PRESUPUESTARIA
+                        </h3>
+                        <div class="dropdown-divider"></div>
+                        <div class="row justify-content-center">
+                            <div class="col-4">
+                                <group cols="2">
+                                    <field name="numero" string="Numero"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="row justify-content-end">
+                            <div class="col-4">
+                                <group col="2">
+                                    <field name="fecha" readonly="1" force_save="1"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="row">
+                            <div class="col-5">
+                                <group>
+                                    <field name="medio_reforma_id"
+                                           domain="[('clase_reforma_id.codigo', '=', '01')]"
+                                           options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                                </group>
+                            </div>
+                            <div class="col-7">
+                                <group>
+                                    <field name="clase_reforma_id"
+                                           domain="[('medio_reforma_id', '=', medio_reforma_id)]"
+                                           options="{'no_quick_create':True, 'no_create_edit':True, 'no_open': True}"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div attrs="{'invisible': [('is_tra_int', '=', False)]}">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card-header text-center">
+                                         <strong> ESTRUCTURA PROGRAMATICA </strong>
+                                    </div>
+                                    <div class="col-12" style="padding: 0">
+                                        <group>
+                                            <field name="programa_institucional_id" attrs="{'required': [('is_tra_int', '=', True)]}"
+                                                   domain="[('centro_gestor_id', '=', centro_gestor_id)]"
+                                                   options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                        </group>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <div class="col-12">
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <span class="o_form_label" style="padding-left: 4px"> Producto </span>
+                                                <div class="dropdown-divider"></div>
+                                                <field name="producto_institucional_id" style="width: 100%"
+                                                       attrs="{'required': [('is_tra_int', '=', True)]}"
+                                                       options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                            </div>
+                                            <div class="col-4">
+                                                <span class="o_form_label" style="padding-left: 4px"> Proyecto </span>
+                                                <div class="dropdown-divider"></div>
+                                                <field name="proyecto_id" style="width: 100%"
+                                                       attrs="{'required': [('is_tra_int', '=', True)]}"
+                                                       options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                            </div>
+                                            <div class="col-4">
+                                                <span class="o_form_label" style="padding-left: 4px"> Actividad </span>
+                                                <div class="dropdown-divider"></div>
+                                                <field name="actividad_id" style="width: 100%"
+                                                       attrs="{'required': [('is_tra_int', '=', True)]}"
+                                                       options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="dropdown-divider"></div>
+                                    <div class="card-header text-center">
+                                         <strong> DOCUMENTO INFORMANTE </strong>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-8">
+                                            <group>
+                                                <field name="documento_informante"
+                                                       attrs="{'required': [('is_tra_int', '=', True)]}"/>
+                                            </group>
+                                        </div>
+                                        <div class="col-4">
+                                            <group>
+                                                <field name="fecha_documento"
+                                                       options="{'datepicker': {'maxDate': 'now'}}"
+                                                       attrs="{'required': [('is_tra_int', '=', True)]}"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                        </div>
+                        <div attrs="{'invisible': [('is_tra_ext', '=', False),
+                                                   ('is_tra_sca', '=', False),
+                                                   ('is_tra_scn', '=', False),
+                                                   ('is_tra_rc', '=', False)]}">
+                            <div class="row">
+                                <div class="col-4">
+                                     <div class="card-header text-center">
+                                         <strong> FINANCIERO </strong>
+                                     </div>
+                                    <div class="col-12" style="padding: 0 4px">
+                                         <group>
+                                            <field name="informe" attrs="{'required': ['|', '|', '|',
+                                                                                        ('is_tra_ext', '=', True),
+                                                                                        ('is_tra_sca', '=', True),
+                                                                                        ('is_tra_scn', '=', True),
+                                                                                        ('is_tra_rc', '=', True)]}"/>
+                                         </group>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <div class="col-12" style="padding: 0 4px">
+                                         <group>
+                                            <field name="fecha_informe"
+                                                   options="{'datepicker': {'maxDate': 'now'}}"
+                                                   attrs="{'required': ['|', '|', '|',
+                                                                        ('is_tra_ext', '=', True),
+                                                                        ('is_tra_sca', '=', True),
+                                                                        ('is_tra_scn', '=', True),
+                                                                        ('is_tra_rc', '=', True)]}"/>
+                                         </group>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                     <div class="card-header text-center">
+                                         <strong> EJECUTIVO </strong>
+                                     </div>
+                                    <div class="col-12" style="padding: 0 4px">
+                                         <group>
+                                            <field name="acta" attrs="{'required': ['|', '|', '|',
+                                                                                    ('is_tra_ext', '=', True),
+                                                                                    ('is_tra_sca', '=', True),
+                                                                                    ('is_tra_scn', '=', True),
+                                                                                    ('is_tra_rc', '=', True)]}"/>
+                                         </group>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <div class="col-12" style="padding: 0 4px">
+                                         <group>
+                                            <field name="fecha_acta"
+                                                   options="{'datepicker': {'maxDate': 'now'}}"
+                                                   attrs="{'required': ['|', '|', '|',
+                                                                        ('is_tra_ext', '=', True),
+                                                                        ('is_tra_sca', '=', True),
+                                                                        ('is_tra_scn', '=', True),
+                                                                        ('is_tra_rc', '=', True)]}"/>
+                                         </group>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="card-header text-center">
+                                         <strong> LEGISLATIVO </strong>
+                                     </div>
+                                    <div class="col-12" style="padding: 0 4px">
+                                         <group>
+                                            <field name="resolucion" attrs="{'required': ['|', '|', '|',
+                                                                                        ('is_tra_ext', '=', True),
+                                                                                        ('is_tra_sca', '=', True),
+                                                                                        ('is_tra_scn', '=', True),
+                                                                                        ('is_tra_rc', '=', True)]}"/>
+                                         </group>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <div class="col-12" style="padding: 0 4px">
+                                         <group>
+                                            <field name="fecha_resolucion"
+                                                   options="{'datepicker': {'maxDate': 'now'}}"
+                                                   attrs="{'required': ['|', '|', '|',
+                                                                        ('is_tra_ext', '=', True),
+                                                                        ('is_tra_sca', '=', True),
+                                                                        ('is_tra_scn', '=', True),
+                                                                        ('is_tra_rc', '=', True)]}"/>
+                                         </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                        </div>
+                        <div id="tbl-reformas-ingresos" attrs="{'invisible': [('is_tra_sca', '=', False),
+                                                                              ('is_tra_scn', '=', False),
+                                                                              ('is_tra_rc', '=', False)]}">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="bd-callout bd-callout-dark bg-light" style="padding-top: 5px">
+                                        <div class="card-header row" style="margin: 0">
+                                            <div class="col-9" style="padding-top: 6px; padding-left: 0">
+                                                <strong> ESTRUCTURA PROGRAMATICA DEL PRESPUESTO DE INGRESOS </strong>
+                                            </div>
+                                            <div class="col-3 text-right" style="padding-right: 0">
+                                                <a id="add-item-ingreso" role="button"
+                                                   attrs="{'invisible': [('is_editar', '=', False)]}"
+                                                   class="btn btn-primary text-white">Agregar presupuesto</a>
+                                            </div>
+                                        </div>
+                                        <field name="reforma_ingreso_ids" nolabel="1" mode="tree"
+                                               context="{'centro_gestor_id': centro_gestor_id,
+                                                         'cod_tipo_presupuesto': cod_tipo_ing,
+                                                         'manter_estructura': True}"
+                                               attrs="{'readonly': [('reforma_ingreso_ids', '=', [])]}">
+                                            <tree decoration-danger="incorrecto == True" editable="bottom">
+                                                <control>
+                                                    <create string="Agregar item presupuestario"/>
+                                                </control>
+                                                <field name="reformar_id" invisible="1"/>
+                                                <field name="incorrecto" invisible="1"/>
+                                                <field name="es_incremento" invisible="1"/>
+                                                <field name="centro_gestor_id" invisible="1"/>
+                                                <field name="obra_tarea_id" invisible="1"/>
+                                                <field name="fuente_id" invisible="1"/>
+                                                <field name="organismo_id" invisible="1"/>
+                                                <field name="parroquia_id" invisible="1"/>
+                                                <field name="saldo_comprometer" invisible="1" force_save="1"/>
+                                                <field name="cod_centro_gestor" string="CG" width="2.5"/>
+                                                <field name="cod_tipo_presupuesto" string="T" width="0.5"/>
+                                                <field name="cod_fondo" string="FON" width="2"/>
+                                                <field name="cod_area_funcional" string="AF" width="2"/>
+                                                <field name="presupuesto_id" string="ITEM PRESUPUESTARIO" width="6"
+                                                       context="{'tree_view_ref': 'presupuesto.view_pre_mod_tree'}"
+                                                       domain="[('partida_id.centro_gestor_id', '=', centro_gestor_id),
+                                                                ('partida_id.tipo_id.codigo', '=', cod_tipo_presupuesto),
+                                                                ('partida_id.obra_tarea_id', '=', obra_tarea_id),
+                                                                ('partida_id.fuente_id', '=', fuente_id),
+                                                                ('partida_id.organismo_id', '=', organismo_id),
+                                                                ('partida_id.parroquia_id', '=', parroquia_id)]"
+                                                       options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                                <field name="valor_reforma" string="VALOR" sum="Total valor" force_save="1"
+                                                       attrs="{'readonly': [('presupuesto_id', '=', False)]}" width="2"/>
+                                            </tree>
+                                        </field>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                            </div>
+                        </div>
+                        <div id="tbl-reformas-egresos">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="bd-callout bd-callout-dark bg-light" style="padding-top: 5px">
+                                        <div class="card-header row" style="margin: 0">
+                                            <div class="col-9" style="padding-top: 6px; padding-left: 0"
+                                                 attrs="{'invisible': [('is_tra_int', '=', False),
+                                                                       ('is_tra_ext', '=', False)]}">
+                                                <strong> ESTRUCTURA PROGRAMATICA DEL PRESPUESTO </strong>
+                                            </div>
+                                            <div class="col-9" style="padding-top: 6px; padding-left: 0"
+                                                 attrs="{'invisible': ['|', ('is_tra_int', '=', True),
+                                                                            ('is_tra_ext', '=', True)]}">
+                                                <strong> ESTRUCTURA PROGRAMATICA DEL PRESPUESTO DE GASTOS </strong>
+                                            </div>
+                                            <div class="col-3 text-right" style="padding-right: 0">
+                                                <a id="add-item-egreso" role="button"
+                                                   attrs="{'invisible': [('is_editar', '=', False)]}"
+                                                   class="btn btn-primary text-white">Agregar presupuesto</a>
+                                            </div>
+                                        </div>
+                                        <field name="reforma_egreso_ids" nolabel="1" mode="tree"
+                                               context="{'centro_gestor_id': centro_gestor_id,
+                                                         'cod_tipo_presupuesto': cod_tipo_egr,
+                                                         'manter_estructura': True}"
+                                               attrs="{'readonly': [('reforma_egreso_ids', '=', [])]}">
+                                            <tree decoration-danger="incorrecto == True" editable="bottom">
+                                                <control>
+                                                    <create string="Agregar item presupuestario"/>
+                                                </control>
+                                                <field name="reformar_id" invisible="1"/>
+                                                <field name="incorrecto" invisible="1"/>
+                                                <field name="es_incremento" invisible="1"/>
+                                                <field name="is_tra_int" invisible="1"/>
+                                                <field name="is_tra_ext" invisible="1"/>
+                                                <field name="bloquear_incremento" invisible="1"/>
+                                                <field name="bloquear_disminucion" invisible="1"/>
+                                                <field name="centro_gestor_id" invisible="1"/>
+                                                <field name="obra_tarea_id" invisible="1"/>
+                                                <field name="fuente_id" invisible="1"/>
+                                                <field name="organismo_id" invisible="1"/>
+                                                <field name="parroquia_id" invisible="1"/>
+                                                <field name="cod_centro_gestor" string="CG" width="2.5"/>
+                                                <field name="cod_tipo_presupuesto" string="T" width="0.5"/>
+                                                <field name="cod_producto" string="PI" width="2"/>
+                                                <field name="cod_proyecto" string="PRY" width="3.5"/>
+                                                <field name="cod_fondo" string="FON" width="2"/>
+                                                <field name="cod_area_funcional" string="AF" width="2"/>
+                                                <field name="presupuesto_id" string="ITEM PRESUPUESTARIO" width="6"
+                                                       context="{'tree_view_ref': 'view_pre_mod_tree'}"
+                                                       domain="[('partida_id.centro_gestor_id', '=', centro_gestor_id),
+                                                                ('partida_id.tipo_id.codigo', '=', cod_tipo_presupuesto),
+                                                                ('partida_id.obra_tarea_id', '=', obra_tarea_id),
+                                                                ('partida_id.fuente_id', '=', fuente_id),
+                                                                ('partida_id.organismo_id', '=', organismo_id),
+                                                                ('partida_id.parroquia_id', '=', parroquia_id)]"
+                                                       options="{'no_quick_create':True,'no_create_edit':True,'no_open': True}"/>
+                                                <field name="valor_incremento" string="INCREMENTO" sum="Total incremento"
+                                                       attrs="{'readonly': ['|',('presupuesto_id', '=', False),
+                                                                                 ('bloquear_incremento', '=', True)],
+                                                               'column_invisible': [('parent.is_tra_int', '=', False),
+                                                                                    ('parent.is_tra_ext', '=', False)]}" width="2"/>
+                                                <field name="valor_disminucion" string="DISMINUCION" sum="Total disminucion"
+                                                       attrs="{'readonly': ['|',('presupuesto_id', '=', False),
+                                                                                 ('bloquear_disminucion', '=', True)],
+                                                               'column_invisible': [('parent.is_tra_int', '=', False),
+                                                                                    ('parent.is_tra_ext', '=', False)]}" width="2"/>
+                                                <field name="valor_reforma" string="VALOR" sum="Total valor"
+                                                       attrs="{'readonly': ['|', ('parent.is_tra_int', '=', True),
+                                                                                 ('parent.is_tra_ext', '=', True)],
+                                                               'column_invisible': ['|', ('parent.is_tra_int', '=', True),
+                                                                                         ('parent.is_tra_ext', '=', True)]}"
+                                                       force_save="1" width="2"/>
+                                            </tree>
+                                        </field>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <field name="reforma_ids" invisible="1" mode="tree"
+                               context="{'form_view_ref': 'view_pre_reforma_form'}">
+                             <tree>
+                                 <field name="incorrecto" invisible="1"/>
+                                 <field name="reformar_id" invisible="1"/>
+                                 <field name="presupuesto_id" invisible="1"/>
+                                 <field name="centro_gestor_id" invisible="1"/>
+                                 <field name="cod_tipo_presupuesto" invisible="1"/>
+                                 <field name="valor_reforma" invisible="1"/>
+                                 <field name="es_incremento" invisible="1"/>
+                                 <field name="saldo_comprometer" invisible="1"/>
+                             </tree>
+                        </field>
+                        <div class="dropdown-divider"></div>
+                        <span>SON: <field name="valor_total_texto"/> </span>
+                        <div class="dropdown-divider"></div>
+                        <group>
+                            <field name="descripcion" colspan="4" select="5"/>
+                        </group>
+                    </div>
+                </sheet>
+                <script>
+                    addButtonRowEvent("add-item-egreso", "reforma_ids", "is_tipo_egr");
+                    addButtonRowEvent("add-item-ingreso", "reforma_ids", "is_tipo_egr", false);
+                </script>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pre_reformar_tree" model="ir.ui.view" >
+        <field name="name">reformar.tree</field>
+        <field name="model">pre.reformar</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="reformar">
+                <field name="codigo"/>
+                <field name="fecha"/>
+                <field name="centro_gestor_id"/>
+                <field name="descripcion"/>
+                <field name="valor_total"/>
+                <field name="state"/>
+                <field name="reforma_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="pre_reformar_search" model="ir.ui.view">
+        <field name="name">pre.reformar.search</field>
+        <field name="model">pre.reformar</field>
+        <field name="arch" type="xml">
+            <search string="Periodo centro gestor">
+                <filter string="Periodo presupuestario activo" name="periodo_id"
+                        domain="[('centro_gestor_id.periodo_id.activo', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pre_reformar" model="ir.actions.act_window">
+        <field name="name">REFORMA</field>
+        <field name="res_model">pre.reformar</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_periodo_id':1}</field>
+    </record>
+    <!-- FIN VISTA: REFORMAR -->
+
+</odoo>

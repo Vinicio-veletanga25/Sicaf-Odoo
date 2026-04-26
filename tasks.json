@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "EjecutarODO",
+            "type": "shell",
+            "command": "python",
+            "args": [".././odoo/odoo-bin", "-c", ".././odoo-server.conf", "-u", "factura"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

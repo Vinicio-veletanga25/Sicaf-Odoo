@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- VISTA FORM: SERVIDORPUBLICO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_servidorpublico_form">
+        <field name="name">servidorpublico.form</field>
+        <field name="model">ges.rrhh.servidorpublico</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="servidorpublico">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="grupo_ocupacional" select="2" />
+                    <field name="grado" select="0" />
+                    <field name="rmu_min" select="0" />
+                    <field name="rmu_max" select="0" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: SERVIDORPUBLICO -->
+
+    <!-- VISTA TREE: SERVIDORPUBLICO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_servidorpublico_tree">
+        <field name="name">servidorpublico.tree</field>
+        <field name="model">ges.rrhh.servidorpublico</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="servidorpublico" editable="top">
+                <field name="codigo" />
+                <field name="grupo_ocupacional" />
+                <field name="grado" />
+                <field name="rmu_min" />
+                <field name="rmu_max" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: SERVIDORPUBLICO -->
+
+    <!-- VISTA PIVOT: SERVIDORPUBLICO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_servidorpublico_pivot">
+        <field name="name">servidorpublico.tree</field>
+        <field name="model">ges.rrhh.servidorpublico</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="servidorpublico">
+                <field name="codigo" />
+                <field name="grupo_ocupacional" />
+                <field name="grado" />
+                <field name="rmu_min" />
+                <field name="rmu_max" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: SERVIDORPUBLICO -->
+
+    <!-- MODELO: SERVIDORPUBLICO -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_servidorpublico">
+        <field name="name">SERVIDOR PUBLICO (SP)</field>
+        <field name="res_model">ges.rrhh.servidorpublico</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: SERVIDORPUBLICO -->
+
+    <!-- MENÚ SECUNDARIO: SERVIDORPUBLICO -->
+    <menuitem name="SERVIDOR PUBLICO" id="menu_ges_rrhh_servidorpublico" action="action_ges_rrhh_servidorpublico" parent="men_sec_ges_rrhh" />
+</odoo>

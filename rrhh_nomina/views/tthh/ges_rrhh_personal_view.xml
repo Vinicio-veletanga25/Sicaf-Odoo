@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- VISTA FORM: PERSONAL -->
+    <record model="ir.ui.view" id="view_ges_rrhh_personal_form">
+        <field name="name">personal.form</field>
+        <field name="model">ges.rrhh.personal</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="personal">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="codigo_distributivo" select="2" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                    <field name="codigo_empleado" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                </group>
+            </form>
+        </field>
+    </record> <!-- FIN VISTA FORM: PERSONAL -->
+
+    <!-- VISTA TREE: PERSONAL -->
+    <record model="ir.ui.view" id="view_ges_rrhh_personal_tree">
+        <field name="name">personal.tree</field>
+        <field name="model">ges.rrhh.personal</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="personal" editable="bottom" create="false">
+                <field name="codigo" />
+                <field name="partida" />
+                <field name="codigo_distributivo" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                <field name="regimen_laboral" />
+                <field name="nivel" />
+                <field name="rmu_sueldo" />
+                <field name="codigo_empleado" select="0" placeholder="SELECCIONE" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                <field name="educacion" />
+                <field name="estado" attrs="{'invisible':[('codigo_empleado','!=',False)]}" />
+            </tree>
+        </field>
+    </record> <!-- FIN VISTA TREE: PERSONAL -->
+
+    <!-- VISTA PIVOT: PERSONAL -->
+    <record model="ir.ui.view" id="view_ges_rrhh_personal_pivot">
+        <field name="name">personal.tree</field>
+        <field name="model">ges.rrhh.personal</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="personal">
+                <field name="codigo" />
+                <field name="codigo_distributivo" />
+                <field name="partida" />
+                <field name="regimen_laboral" />
+                <field name="nivel" />
+                <field name="rmu_sueldo" />
+                <field name="codigo_empleado" />
+                <field name="educacion" />
+            </pivot>
+        </field>
+    </record> <!-- FIN VISTA PIVOT: PERSONAL -->
+
+    <!-- MODELO: PERSONAL -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_personal">
+        <field name="name">PERSONAL</field>
+        <field name="res_model">ges.rrhh.personal</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record> <!-- FIN MODELO: PERSONAL -->
+
+    <!-- MENÚ SECUNDARIO: PERSONAL -->
+    <menuitem name="PERSONAL" id="menu_ges_rrhh_personal" action="action_ges_rrhh_personal" parent="men_pri_ges_rrhh" sequence="6" />
+</odoo>

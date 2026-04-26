@@ -1,0 +1,328 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- MENÚ PRINCIPAL -->
+    <menuitem name="EGRESO" id="men_pri_inv_egreso" parent="men_pri_inv" />
+    <!-- MENÚ SECUNDARIO -->
+    <!-- <menuitem name="MENU INV_EGRESO" id="men_sec_inv_egreso" parent="men_pri_inv_egreso"/> -->
+
+
+    <!-- VISTA FORM: EGRESO -->
+    <record model="ir.ui.view" id="view_inv_egreso_egreso_form">
+        <field name="name">egreso.form</field>
+        <field name="model">inv.egreso.egreso</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="egreso">
+                <header>
+                    <button name="cambiar_solicitado" string="SOLICITAR" states="registrado" class="oe_highlight" type="object"></button>
+                    <button name="cambiar_aprobado" string="APROBAR" states="solicitado" class="oe_highlight" type="object"></button>
+                    <button name="regresar_registrado" string="REVERSAR" states="solicitado" class="oe_highlight" type="object"></button>
+                    <field name="state" widget="statusbar" statusbar_visible="registrado,solicitado,aprobado" />
+                </header>
+                <sheet>
+                    <group>
+                        <center>
+                            <h2>
+                                EGRESO No.
+                                <field name="codigo" style="color:Tomato;" />
+                            </h2>
+                        </center>
+                    </group>
+                    <group style="text-align:left">
+                        <h3 style="text-align:left">
+                            Fecha:
+                            <field name="fechaEgreso" />
+                        </h3>
+                    </group>
+                    <group>
+                        <field name="auxiliar1" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                        <field name="auxiliar2" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                        <field name="auxiliar3" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                        <field name="cuenta" readonly="1" force_save="1" invisible="1" />
+                    </group>
+                    <group>
+                        <field name="metodo_kardex" invisible="1" />
+                    </group>
+                    <group>
+                        <table border="1" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th colspan="4" style="color:gray;text-align:center">DATOS DE BODEGAS VIRTUALES</th>
+                                    <th colspan="2" style="color:gray;text-align:center">SERVIDOR PÚBLICO SOLICITANTE</th>
+                                </tr>
+                            </thead>
+                            <tr>
+                                <th>BODEGA</th>
+                                <td style="width:25%">
+                                    <field name="bodega_id" options="{'no_open': True,'no_create':True,'no_create_edit':True}" widget='selection' />
+                                </td>
+                                <th>ORDEN DE REQUERIMIENTO</th>
+                                <td>
+                                    <field name="orden_requerimiento_id" options="{'no_open': True,'no_create':True,'no_create_edit':True}" widget='selection' />
+                                </td>
+                                <th>SOLICITANTE</th>
+                                <td style="width:25%">
+                                    <field name="idSolicitante" readonly="1" force_save="1" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">CUENTA</th>
+                                <td colspan="2">
+                                    <field name="cuenta_descripcion" readonly="1" force_save="1"  />
+                                </td>
+                                <th>CARGO</th>
+                                <td>
+                                    <field name="cargo" readonly="1" force_save="1" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">AUXILIAR 1</th>
+                                <td colspan="2">
+                                    <field name="auxiliar1_des" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" />
+                                </td>
+                                <th>UNIDAD</th>
+                                <td>
+                                    <field name="unidad" select="0" readonly="1" force_save="1" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">AUXILIAR 2</th>
+                                <td colspan="2">
+                                    <field name="auxiliar2_des" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" />
+                                </td>
+                                <th>AUTORIZADOR</th>
+                                <td>
+                                    <field name="idAutorizador" select="0" readonly="1" force_save="1" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">AUXILIAR 3</th>
+                                <td colspan="2">
+                                    <field name="auxiliar3_des" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" />
+                                </td>
+                                <th>UNIDAD</th>
+                                <td>
+                                    <field name="unidad2" readonly="1" force_save="1" />
+                                </td>
+                            </tr>
+                        </table>
+                        <separator string='DETALLE DE EGRESO' colspan="4" />
+                    </group>
+                    <group>
+                        <table>
+                            <tr>
+                                <td colspan="3">
+                                    <field name="linea_egreso_detalle_ids" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    SON:
+                                    <field name="descripcion_letras" readonly="1" force_save="1" style="margin:0px" />
+                                    DOLARES DE LOS ESTADOS UNIDOS DE NORTEAMERICA.
+                                </td>
+                                <th>TOTAL SALDOS EN BODEGA</th>
+                                <td>
+                                    <field name="saldo_total" readonly="1" force_save="1" style="margin:0px" />
+                                </td>
+                            </tr>
+                        </table>
+                    </group>
+                    <group col="2">
+                        <table style="width:100%;" border="1">
+                            <tr>
+                                <th colspan="7" style="color:gray;text-align:center">DETALLE SALDO DEUDOR - INCREMENTO DE INVENTARIO </th>
+                            </tr>
+                            <tr>
+                                <th>CUENTA</th>
+                                <th>AUX 1</th>
+                                <th>AUX 2</th>
+                                <th>AUX 3</th>
+                                <th style="text-align:center">DETALLE</th>
+                                <th style="text-align:center">HABER</th>
+                                <th style="text-align:center">DEBE</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                   
+                                </td>
+                                <td>
+                                    <field name="auxiliar1_codigo" readonly="1" force_save="1"  />
+                                </td>
+                                <td>
+                                    <field name="auxiliar2_codigo" readonly="1" force_save="1" style="margin:0px" />
+                                </td>
+                                <td>
+                                    <field name="auxiliar3_codigo" readonly="1" force_save="1" style="margin:0px" />
+                                </td>
+                                <td></td>
+                                <th></th>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <field name="cuenta_codigo" readonly="1" force_save="1"  />
+                                </td>
+                                <td>
+                                    <field name="auxiliar1_codigo" readonly="1" force_save="1"  />
+                                </td>
+                                <td>
+                                    <field name="auxiliar2_codigo" readonly="1" force_save="1"  />
+                                </td>
+                                <td>
+                                    <field name="auxiliar3_codigo" readonly="1" force_save="1"  />
+                                </td>
+                                <td>
+                                    <field name="cuenta_descripcion" readonly="1" force_save="1"  />
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td colspan="2">
+                                TOTAL DE AJUSTE EN CONTABILIDAD 
+                                </td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </group>
+                    <group>
+                        <table style="width:100%">
+                            <tr>
+                                <th>
+                                    ANALISTA DE BODEGA
+                                </th>
+                                <th>
+                                    JEFE DE BODEGA
+                                </th>
+                                <th>
+                                    ADMINISTRATIVO DE BODEGA
+    
+                                </th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <field name="analista_bodega" widget="signature" />
+                                </td>
+                                <td>
+                                    <field name="jefe_bodega" widget="signature" />
+                                </td>
+                                <td>
+                                    <field name="administrativo_bodega" widget="signature" />
+                                </td>
+                            </tr>
+                        </table>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: EGRESO -->
+
+    <!-- VISTA TREE: EGRESO -->
+    <record model="ir.ui.view" id="view_inv_egreso_egreso_tree">
+        <field name="name">egreso.tree</field>
+        <field name="model">inv.egreso.egreso</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="egreso">
+                <field name="codigo" />
+                <field name="orden_requerimiento_id" />
+                <field name="bodega_id" />
+                <field name="cuenta" />
+                <field name="auxiliar1_codigo" />
+                <field name="auxiliar2_codigo" />
+                <field name="auxiliar3_codigo" />
+                <field name="idSolicitante" />
+                <field name="cargo" />
+                <field name="unidad" />
+                <field name="idAutorizador" />
+                <field name="unidad2" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- FIN VISTA TREE: EGRESO -->
+
+    <!-- VISTA PIVOT: EGRESO -->
+    <record model="ir.ui.view" id="view_inv_egreso_egreso_pivot">
+        <field name="name">egreso.tree</field>
+        <field name="model">inv.egreso.egreso</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="egreso">
+                <field name="codigo" />
+                <field name="bodega_id" />
+                <field name="cuenta" />
+                <field name="auxiliar1" />
+                <field name="auxiliar2" />
+                <field name="auxiliar3" />
+                <field name="idSolicitante" />
+                <field name="cargo" />
+                <field name="unidad" />
+                <field name="idAutorizador" />
+                <field name="unidad2" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: EGRESO -->
+    <!-- MODELO LIENA ORDEN BODEGA -->
+    <record model="ir.ui.view" id="inv_egreso_linea_view_form">
+        <field name="name">inv.egreso.linea</field>
+        <field name="model">inv.egreso.linea</field>
+        <field name="arch" type="xml">
+            <form string="name">
+                <sheet>
+                    <group>
+
+                        <field name="producto_id" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" />
+                        <field name="cantidad_bodega" readonly="1" force_save="1" />
+                        <field name="cantidad" readonly="1" force_save="1" />
+                        <field name="valor_unitario" readonly="1" force_save="1" />
+                        <field name="valor_total" readonly="1" force_save="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="inv_egreso_linea_view_tree">
+        <field name="name">inv.egreso.linea</field>
+        <field name="model">inv.egreso.linea</field>
+        <field name="arch" type="xml">
+            <tree editable="top" create="false" delete="false" class="tree_no_open">
+
+                <field name="producto_id" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" width="60" />
+                <field name="cantidad_bodega" readonly="1" force_save="1" width="20" invisible="1" />
+                <field name="cantidad" width="10" />
+                <field name="valor_unitario" readonly="1" force_save="1" width="15" />
+                <field name="valor_total" readonly="1" force_save="1" width="15" />
+                <field name="state" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- MODELO: EGRESO -->
+    <record model="ir.actions.act_window" id="action_inv_egreso_egreso">
+        <field name="name">EGRESO</field>
+        <field name="res_model">inv.egreso.egreso</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+
+
+    <!-- FIN MODELO: EGRESO -->
+
+    <!-- MENÚ SECUNDARIO: EGRESO -->
+    <menuitem name="EGRESO" id="menu_inv_egreso_egreso" action="action_inv_egreso_egreso" parent="men_pri_inv_egreso" />
+
+
+</odoo>

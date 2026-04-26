@@ -1,0 +1,334 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <template id="button_planificacion_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/rrhh_nomina/static/src/js/rrhh_planificacion.js" type="text/javascript" />
+        </xpath>
+    </template>
+
+    <!-- VISTA FORM: PLANIFICACION -->
+    <record model="ir.ui.view" id="view_ges_rrhh_planificacion_form">
+        <field name="name">planificacion.form</field>
+        <field name="model">ges.rrhh.planificacion</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="planificacion">
+                <sheet>
+                    <center>
+                        <group>
+                            <group>
+                                <field name="tipo_pla" attrs="{'invisible':[('tipo_pla', 'in', ['centro_gestor','proceso','nivel'])]}" style="width:80%" />
+                            </group>
+                            <group>
+                                <field name="tipo" attrs="{'invisible':[('tipo_pla', 'in', ['centro_gestor','proceso','nivel'])]}" style="width:50%" />
+                            </group>
+                        </group>
+                        <div class="accordion" id="accordionExample" style="border-bottom:1px solid lightgray;width:75%">
+                            <div class="card">
+                                <div class="card-header" id="headingTwo">
+                                    <h5 class="mb-0">
+                                        <input class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" value="Información de Ayuda" />
+                                    </h5>
+                                </div>
+                                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                                    <div class="card-body">
+                                        <ul class="list-group">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <ul style="text-align: left;">
+                                                    <p>
+                                                        <b>Tipos de Unidades</b>
+                                                    </p>
+                                                    <li>Unidad Coordinadora: Para crear cargos sobre la misma o si existen dependencias de coordinación puede crear unidades de dirección.</li>
+                                                    <li>Unidad de Dirección: Para crear cargos sobre la misma o si existen dependencias de dirección puede crear unidades de jefatura.</li>
+                                                    <li>Unidad de Jefatura: Para crear cargos sobre la misma o si existen dependencias de jefatura puede crear unidades de especialización.</li>
+                                                    <li>Unidad de Especialización: Para crear cargos sobre la misma o si existen dependencias de especialización puede crear unidades de análisis.</li>
+                                                    <li>Unidad de Análisis: Para crear cargos sobre la misma o si existen dependencias de análisis puede crear unidades de auxiliar de operación.</li>
+                                                    <li>Unidad de Auxiliar de Operación: Para crear cargos sobre la misma ya no existen dependencias de esta.</li>
+                                                </ul>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <ul style="text-align: left;">
+                                                    <p>
+                                                        <b>Notas</b>
+                                                    </p>
+                                                    <li>Que exista dependencia quiere decir que va a crear unidades en una unidad.</li>
+                                                    <li>Los cargos deben crearse bajo una unidad.</li>
+                                                </ul>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <ul style="text-align: left;">
+                                                    <p>
+                                                        <b>Campos</b>
+                                                    </p>
+                                                    <li>
+                                                        <b>Descripción:</b>
+                                                        Se basa en relación al Tipo de Planificación, si es unidad es el nombre de la unidad o sí es cargo es el nombre de la subunidad para el cargo
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <table border="1" style="width:75%">
+                                                    <tr>
+                                                        <th colspan="11">Ejemplo de Estructura de Planificación</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td colspan="10">Centro Gestor</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td colspan="9">Proceso</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td colspan="8">Nivel</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td colspan="7">Unidad de Coordinación</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>01</td>
+                                                        <td colspan="6">Cargo de Unidad de Coordinación</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td colspan="6">Unidad de Dirección</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>01</td>
+                                                        <td colspan="5">Cargo de Unidad de Dirección</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td colspan="5">Unidad de Jefatura</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>01</td>
+                                                        <td colspan="4">Cargo de Unidad de Jefatura</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td colspan="4">Unidad de Especialización</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>01</td>
+                                                        <td colspan="3">Cargo de Unidad de Especialización</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td colspan="3">Unidad de Análisis</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>01</td>
+                                                        <td colspan="2">Cargo de Unidad de Análisis</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td colspan="2">Unidad de Auxiliar de Operación</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>1</td>
+                                                        <td>01</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>02</td>
+                                                        <td>01</td>
+                                                        <td>Cargo de Unidad Auxiliar de Operación</td>
+                                                    </tr>
+                                                </table>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <group string="Descripción Básica">
+                            <group colspan="2">
+                                <field name="codigo" force_save="1" select="1" style="width:50%" />
+                                <field name="centro_gestor" options="{'no_open':True,'no_create':True,'no_create_edit':True}" domain="[('tipo_pla', '=', 'centro_gestor')]" placeholder="SELECCIONE" attrs="{'invisible':[('tipo_pla', 'in', ['centro_gestor'])],'required':[('tipo_pla','!=','centro_gestor')]}" style="width:50%" />
+                                <field name="proceso" options="{'no_open':True,'no_create':True,'no_create_edit':True}" domain="[('tipo_pla', '=', 'proceso')]" placeholder="SELECCIONE" attrs="{'invisible':[('tipo_pla', 'in', ['centro_gestor','proceso'])],'required':[('tipo_pla','not in',['centro_gestor','proceso'])]}" style="width:50%" />
+                                <field name="nivel" domain="[('nivel_padre_id','=',proceso),('tipo','=','unidad')]" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':[('tipo_pla', 'in', ['centro_gestor','proceso','nivel'])],'required':[('tipo_pla','not in',['centro_gestor','proceso','nivel'])]}" style="width:50%" />
+                                <field name="uc" domain="[('nivel_padre_id','=',nivel),('tipo','=','unidad')]" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':['|','&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc']),('tipo','=','unidad'),'&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel']),('tipo','=','cargo')],'required':['|','&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel']),('tipo','=','cargo'),'&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc']),('tipo','=','unidad')]}" style="width:50%" />
+                                <field name="ud" domain="[('nivel_padre_id','=',uc),('tipo','=','unidad')]" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':['|','&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud']),('tipo','=','unidad'),'&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc']),('tipo','=','cargo')],'required':['|','&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc']),('tipo','=','cargo'),'&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud']),('tipo','=','unidad')]}" style="width:50%" />
+                                <field name="uj" domain="[('nivel_padre_id','=',ud),('tipo','=','unidad')]" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':['|','&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud','uj']),('tipo','=','unidad'),'&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud']),('tipo','=','cargo')],'required':['|','&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud']),('tipo','=','cargo'),'&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud','uj']),('tipo','=','unidad')]}" style="width:50%" />
+                                <field name="ue" domain="[('nivel_padre_id','=',uj),('tipo','=','unidad')]" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':['|','&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud','uj','ue']),('tipo','=','unidad'),'&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud','uj']),('tipo','=','cargo')],'required':['|','&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud','uj']),('tipo','=','cargo'),'&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud','uj','ue']),('tipo','=','unidad')]}" style="width:50%" />
+                                <field name="ua" domain="[('nivel_padre_id','=',ue),('tipo','=','unidad')]" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':['|','&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud','uj','ue','ua']),('tipo','=','unidad'),'&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud','uj','ue']),('tipo','=','cargo')],'required':['|','&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud','uj','ue']),('tipo','=','cargo'),'&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud','uj','ue','ua']),('tipo','=','unidad')]}" style="width:50%" />
+                                <field name="uao" domain="[('nivel_padre_id','=',ua),('tipo','=','unidad')]" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':['|','&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud','uj','ue','ua','uao']),('tipo', '=','unidad'),'&amp;',('tipo_pla', 'in', ['centro_gestor','proceso','nivel','uc','ud','uj','ue','ua']),('tipo','=','cargo')],'required':['|','&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud','uj','ue','ua']),('tipo','=','cargo'),'&amp;',('tipo_pla','not in',['centro_gestor','proceso','nivel','uc','ud','uj','ue','ua','uao']),('tipo','=','unidad')]}" style="width:50%" />
+                                <field name="descripcion" style="width:50%" />
+                                <field name="proceso_codigo" invisible="1" />
+                                <field name="es_centro_costos" attrs="{'invisible':['|','&amp;',('tipo_pla','in',['centro_gestor','proceso','nivel','uc','ud','uj','ue','ua','uao']),('proceso_codigo','!=','1.2'),('tipo','=','unidad')]}" style="width:50%" />
+                            </group>
+                        </group>
+                        <group string="Datos para Cargo" attrs="{'invisible':[('tipo', '=', 'unidad')]}">
+                            <group>
+                                <field name="numero_cargos" force_save="1" select="0" attrs="{'readonly':[('es_jefe','=',True)],'required':[('tipo','=','cargo')]}" />
+                                <field name="nombre_cargo" select="0" attrs="{'required':[('tipo','=','cargo')]}" />
+                            </group>
+                            <group>
+                                <field name="es_jefe" select="0" attrs="{'invisible':[('numero_cargos','&gt;',1)]}" />
+                                <field name="es_uath" select="0" attrs="{'invisible':[('numero_cargos','&gt;',1)]}" />
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="tipo_nivel" placeholder="SELECCIONE" attrs="{'invisible':[('tipo','=','unidad')],'required':[('tipo','=','cargo')]}" />
+                            </group>
+                            <group>
+                                <field name="njs_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':[('tipo_nivel','!=','njs')],'required':[('tipo_nivel','=','njs')]}" />
+                                <field name="sp_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':[('tipo_nivel','!=','sp')],'required':[('tipo_nivel','=','sp')]}" />
+                                <field name="spa_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':[('tipo_nivel','!=','spa')],'required':[('tipo_nivel','=','spa')]}" />
+                                <field name="sps_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" attrs="{'invisible':[('tipo_nivel','!=','sps')],'required':[('tipo_nivel','=','sps')]}" />
+                            </group>
+                        </group>
+                    </center>
+                    <center string="Descripción de Cargos">
+                        <group attrs="{'invisible':[('tipo','=','unidad')]}">
+                            <field name="cargo_ids" attrs="{'invisible':[('tipo_pla','in',['centro_gestor','proceso','nivel'])]}">
+                                <tree editable="top" create="false" delete="false">
+                                    <field name="codigo" force_save="1" select="1" />
+                                    <field name="servidor_carrera" select="0" />
+                                </tree>
+                            </field>
+                        </group>
+                    </center>
+                </sheet>
+                <script type="text/javascript">
+                    <![CDATA[ 
+                        $('[name="numero_cargos"]').blur(function(e) {
+                            num = parseInt($('[name="numero_cargos"]').val());
+                            if (num < 1){
+                                $('[name="numero_cargos"]').val(1);
+                            }
+                        });
+                    ]]>
+                </script>
+                <field name="nivel_padre_id" force_save="1" invisible="1" />
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PLANIFICACION -->
+
+    <!-- VISTA TREE: PLANIFICACION -->
+    <record model="ir.ui.view" id="view_ges_rrhh_planificacion_tree">
+        <field name="name">planificacion.tree</field>
+        <field name="model">ges.rrhh.planificacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="planificacion" default_order='codigo'>
+                <field name="codigo" />
+                <!-- <field name="uo_codigo" /> -->
+                <field name="descripcion" />
+                <field name="numero_cargos" select="0" />
+                <field name="nombre_cargo" select="0" />
+                <field name="njs_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" />
+                <field name="sp_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" />
+                <field name="spa_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" />
+                <field name="sps_codigo" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" placeholder="SELECCIONE" />
+                <!-- <field name="nivel_padre_id" -->
+                <!-- <field name="nivel_padre_id" options="{'no_open':True,'no_create':True,'no_create_edit':True}" /> -->
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PLANIFICACION -->
+
+    <!-- VISTA PIVOT: PLANIFICACION -->
+    <record model="ir.ui.view" id="view_ges_rrhh_planificacion_pivot">
+        <field name="name">planificacion.tree</field>
+        <field name="model">ges.rrhh.planificacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="planificacion">
+                <field name="codigo" />
+                <!-- <field name="uo_codigo" /> -->
+                <field name="descripcion" />
+                <field name="numero_cargos" select="0" />
+                <field name="nombre_cargo" select="0" />
+                <field name="nivel_padre_id" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PLANIFICACION -->
+
+    <!-- MODELO: PLANIFICACION -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_planificacion">
+        <field name="name">PLANIFICACION</field>
+        <field name="res_model">ges.rrhh.planificacion</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PLANIFICACION -->
+
+    <!-- MENÚ SECUNDARIO: PLANIFICACION -->
+    <menuitem name="PLANIFICACION" id="menu_ges_rrhh_planificacion" action="action_ges_rrhh_planificacion" parent="men_pri_ges_rrhh" sequence="2" />
+</odoo>

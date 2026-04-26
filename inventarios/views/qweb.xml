@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="ListView.buttons">
+        <t t-jquery="div.o_list_buttons" t-operation="append">
+            <!-- <t t-jquery="div.o_list_buttons" t-operation="proppend"> -->
+            <t t-if="widget.modelName=='inv.cua.cuadre'">
+                <button name="" id="my_btn" class="btn btn-primary oe_action_button" type="button" >GENERAR</button>
+                <!-- <script>btn()</script> -->
+            </t>
+        </t>
+    </t>
+</templates>
+
+
+
+
+<!-- <templates id="template" xml:space="preserve">
+    <t t-extend="ListView.buttons">
+        <t t-jquery="div.o_list_buttons" t-operation="append">
+            <t t-if="widget.modelName=='base.inv.cua.cuadre'">
+                <button string="hola2">
+            </button>
+            </t>
+        </t>
+    </t>
+</templates> -->

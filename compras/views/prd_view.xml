@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem name="CATALAGO" id="men_sec_prd" parent="men_pri_com"/>
+
+
+    <!-- VISTA FORM: PRODUCTO -->
+    <record model="ir.ui.view" id="view_prd_producto_form">
+        <field name="name">producto.form</field>
+        <field name="model">prd.producto</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="producto">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="estado" select="2"/>
+                <field name="descripcion" select="0"/>
+                <field name="caducidad" select="0"/>
+                <field name="cantidad" select="0"/>
+                <field name="iva_id" select="0"/>
+                <field name="unidad_medida_id" select="0"/>
+                <field name="tipo_producto_id" select="0"/>
+                <separator string='Items Presupuestarios' colspan="4"/>
+                <field name="producto_item_ids" colspan="4" nolabel="1" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: PRODUCTO -->
+
+    <!-- VISTA TREE: PRODUCTO -->
+    <record model="ir.ui.view" id="view_prd_producto_tree">
+        <field name="name">producto.tree</field>
+        <field name="model">prd.producto</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="producto">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="caducidad"/>
+                <field name="unidad_medida_id"/>
+                <field name="tipo_producto_id"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: PRODUCTO -->
+
+    <!-- VISTA PIVOT: PRODUCTO -->
+    <record model="ir.ui.view" id="view_prd_producto_pivot">
+        <field name="name">producto.tree</field>
+        <field name="model">prd.producto</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="producto">
+                <field name="codigo"/>
+                <field name="estado"/>
+                <field name="descripcion"/>
+                <field name="caducidad"/>
+                <field name="cantidad"/>
+                <field name="iva_id"/>
+                <field name="unidad_medida_id"/>
+                <field name="tipo_producto_id"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PRODUCTO -->
+
+    <!-- MODELO: PRODUCTO -->
+    <record model="ir.actions.act_window" id="action_prd_producto">
+        <field name="name">PRODUCTO</field>
+        <field name="res_model">prd.producto</field>
+        <field name="context">{'group_by':'tipo_producto_id'}</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PRODUCTO -->
+
+    <!-- MENÚ SECUNDARIO: PRODUCTO -->
+    <menuitem name="PRODUCTO" id="menu_prd_producto" action="action_prd_producto" parent="men_sec_prd"/>
+        
+    <!-- VISTA FORM: IVA -->
+    <record model="ir.ui.view" id="view_prd_iva_form">
+        <field name="name">iva.form</field>
+        <field name="model">prd.iva</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="iva">
+            <group col="4" colspan="2">
+                <field name="descripcion" select="1"/>
+                <field name="valor" select="2"/>
+                <field name="estado" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: IVA -->
+
+    <!-- VISTA TREE: IVA -->
+    <record model="ir.ui.view" id="view_prd_iva_tree">
+        <field name="name">iva.tree</field>
+        <field name="model">prd.iva</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="iva" editable="top">
+                <field name="descripcion"/>
+                <field name="valor"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: IVA -->
+
+    <!-- VISTA PIVOT: IVA -->
+    <record model="ir.ui.view" id="view_prd_iva_pivot">
+        <field name="name">iva.tree</field>
+        <field name="model">prd.iva</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="iva">
+                <field name="descripcion"/>
+                <field name="valor"/>
+                <field name="estado"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: IVA -->
+
+    <!-- MODELO: IVA -->
+    <record model="ir.actions.act_window" id="action_prd_iva">
+        <field name="name">IVA</field>
+        <field name="res_model">prd.iva</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: IVA -->
+
+    <!-- MENÚ SECUNDARIO: IVA -->
+    <menuitem name="IVA" id="menu_prd_iva" action="action_prd_iva" parent="men_sec_prd"/>
+        
+    <!-- VISTA FORM: UNIDADMEDIDA -->
+    <record model="ir.ui.view" id="view_prd_unidadmedida_form">
+        <field name="name">unidadmedida.form</field>
+        <field name="model">prd.unidadmedida</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="unidadmedida">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="estado" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: UNIDADMEDIDA -->
+
+    <!-- VISTA TREE: UNIDADMEDIDA -->
+    <record model="ir.ui.view" id="view_prd_unidadmedida_tree">
+        <field name="name">unidadmedida.tree</field>
+        <field name="model">prd.unidadmedida</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="unidadmedida" editable="top">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: UNIDADMEDIDA -->
+
+    <!-- VISTA PIVOT: UNIDADMEDIDA -->
+    <record model="ir.ui.view" id="view_prd_unidadmedida_pivot">
+        <field name="name">unidadmedida.tree</field>
+        <field name="model">prd.unidadmedida</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="unidadmedida">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: UNIDADMEDIDA -->
+
+    <!-- MODELO: UNIDADMEDIDA -->
+    <record model="ir.actions.act_window" id="action_prd_unidadmedida">
+        <field name="name">UNIDAD MEDIDA</field>
+        <field name="res_model">prd.unidadmedida</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: UNIDADMEDIDA -->
+
+    <!-- MENÚ SECUNDARIO: UNIDADMEDIDA -->
+    <menuitem name="UNIDAD DE MEDIDA" id="menu_prd_unidadmedida" action="action_prd_unidadmedida" parent="men_sec_prd"/>
+        
+    <!-- VISTA FORM: TIPOPRODUCTO -->
+    <record model="ir.ui.view" id="view_prd_tipoproducto_form">
+        <field name="name">tipoproducto.form</field>
+        <field name="model">prd.tipoproducto</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="tipoproducto">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <field name="descripcion" select="2"/>
+                <field name="estado" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: TIPOPRODUCTO -->
+
+    <!-- VISTA TREE: TIPOPRODUCTO -->
+    <record model="ir.ui.view" id="view_prd_tipoproducto_tree">
+        <field name="name">tipoproducto.tree</field>
+        <field name="model">prd.tipoproducto</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="tipoproducto" editable="top">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: TIPOPRODUCTO -->
+
+    <!-- VISTA PIVOT: TIPOPRODUCTO -->
+    <record model="ir.ui.view" id="view_prd_tipoproducto_pivot">
+        <field name="name">tipoproducto.tree</field>
+        <field name="model">prd.tipoproducto</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="tipoproducto">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: TIPOPRODUCTO -->
+
+    <!-- MODELO: TIPOPRODUCTO -->
+    <record model="ir.actions.act_window" id="action_prd_tipoproducto">
+        <field name="name">TIPO PRODUCTO</field>
+        <field name="res_model">prd.tipoproducto</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: TIPOPRODUCTO -->
+
+    <!-- MENÚ SECUNDARIO: TIPOPRODUCTO -->
+    <menuitem name="TIPO DE PRODUCTO" id="menu_prd_tipoproducto" action="action_prd_tipoproducto" parent="men_sec_prd"/>
+
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- VISTA FORM: LOGRO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_logro_form">
+        <field name="name">logro.form</field>
+        <field name="model">ges.rrhh.logro</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="logro">
+                <group col="2">
+                    <group>
+                        <field name="codigo" />
+                    </group>
+                    <group>
+                        <field name="tipo" select="0" />
+                    </group>
+                </group>
+                <group>
+                    <group colspan="2">
+                        <field name="descripcion"></field>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: LOGRO -->
+
+    <!-- VISTA TREE: LOGRO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_logro_tree">
+        <field name="name">logro.tree</field>
+        <field name="model">ges.rrhh.logro</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="logro">
+                <field name="codigo" select="0" />
+                <field name="tipo" select="0" />
+                <field name="descripcion" select="0" />
+                <!-- <field name="empleado_codigo" /> -->
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: LOGRO -->
+
+    <!-- VISTA PIVOT: LOGRO -->
+    <!-- <record model="ir.ui.view" id="view_ges_rrhh_logro_pivot">
+        <field name="name">logro.tree</field>
+        <field name="model">ges.rrhh.logro</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="logro">
+                <field name="nivel" select="0" />
+                <field name="titulo" select="0" />
+                <field name="area_conocimiento" select="0" />
+                <field name="numero_registro" select="0" />
+                <field name="institucion" select="0" />
+                <field name="pais" select="0" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                <field name="anios" select="0" />
+                <field name="semestre" select="0" />
+            </pivot>
+        </field>
+    </record> -->
+    <!-- FIN VISTA PIVOT: LOGRO -->
+
+    <!-- MODELO: LOGRO -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_logro">
+        <field name="name">LOGRO</field>
+        <field name="res_model">ges.rrhh.logro</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: LOGRO -->
+
+    <!-- MENÚ SECUNDARIO: LOGRO -->
+    <!-- <menuitem name="LOGRO" id="menu_ges_rrhh_logro" action="action_ges_rrhh_logro" parent="men_sec_ges_rrhh" /> -->
+</odoo>

@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<odoo>
+
+
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem name="MENU ACT_ESC" id="men_sec_act_esc" parent="men_pri_act"/>
+
+
+    <!-- VISTA FORM: ESCULTURA -->
+    <record model="ir.ui.view" id="view_act_esc_escultura_form">
+        <field name="name">escultura.form</field>
+        <field name="model">act.esc.escultura</field>
+        <field name="arch" type="xml">
+            <form string="escultura">
+                <group col="4" colspan="2">
+                    <group colspan="2">
+                        <field name="serie" select="0"/>
+                        <field name="caratesiticas_unicas" select="0"/>
+                        <field name="marca"   select="0" />
+                        <field name="registro" select="2"/>
+                        <field name="titulo" select="0"/>
+                        <field name="epoca_id" select="0"/>
+                        <field name="autor_id" select="0"/>
+                        <field name="cabecera" invisible="1" select="1"/>
+                    </group>
+                    <group colspan="2">
+                        <field name="material_id" select="0"/>
+                        <field name="tecnicas_id" select="0"/>
+                        <field name="ancho" select="0"/>
+                        <field name="largo" select="0"/>
+                        <field name="inscripciones" select="0"/>
+                        <field name="fecha_realizacion" select="0"/>
+                        <field name="fecha_procedencia" select="0"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: ESCULTURA -->
+
+    <!-- VISTA TREE: ESCULTURA -->
+    <record model="ir.ui.view" id="view_act_esc_escultura_tree">
+        <field name="name">escultura.tree</field>
+        <field name="model">act.esc.escultura</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="escultura" decoration-danger="dato_icorrecto == True">
+                <field name="cabecera"/>
+                <field name="registro"/>
+                <field name="epoca_id"/>
+                <field name="autor_id"/>
+                <field name="material_id"/>
+                <field name="tecnicas_id"/>
+                <field name="titulo"/>
+                <field name="ancho"/>
+                <field name="largo"/>
+                <field name="inscripciones"/>
+                <field name="fecha_realizacion"/>
+                <field name="fecha_procedencia"/>
+                <field name="dato_icorrecto" invisible="1"/>
+
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: ESCULTURA -->
+
+    <!-- VISTA PIVOT: ESCULTURA -->
+    <record model="ir.ui.view" id="view_act_esc_escultura_pivot">
+        <field name="name">escultura.tree</field>
+        <field name="model">act.esc.escultura</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="escultura">
+                <field name="cabecera"/>
+                <field name="registro"/>
+                <field name="titulo"/>
+                <field name="epoca_id"/>
+                <field name="autor_id"/>
+                <field name="material_id"/>
+                <field name="tecnicas_id"/>
+                <field name="ancho"/>
+                <field name="largo"/>
+                <field name="inscripciones"/>
+                <field name="fecha_realizacion"/>
+                <field name="fecha_procedencia"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: ESCULTURA -->
+
+    <!-- MODELO: ESCULTURA -->
+    <record model="ir.actions.act_window" id="action_act_esc_escultura">
+        <field name="name">ESCULTURA</field>
+        <field name="res_model">act.esc.escultura</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: ESCULTURA -->
+
+    <!-- MENÚ SECUNDARIO: ESCULTURA
+    <menuitem name="ESCULTURA" id="menu_act_esc_escultura" action="action_act_esc_escultura" parent="men_sec_act_esc"/> -->
+
+    <!-- VISTA FORM: MATERIAL -->
+    <record model="ir.ui.view" id="view_act_esc_material_form">
+        <field name="name">material.form</field>
+        <field name="model">act.esc.material</field>
+        <field name="arch" type="xml">
+            <form string="material">
+                <group col="4" colspan="2">
+                    <field name="material" select="2"/>
+                    <field name="decripcion" select="0"/>
+                    <field name="codigo" invisible="1" select="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: MATERIAL -->
+
+    <!-- VISTA TREE: MATERIAL -->
+    <record model="ir.ui.view" id="view_act_esc_material_tree">
+        <field name="name">material.tree</field>
+        <field name="model">act.esc.material</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="material">
+                <field name="codigo"/>
+                <field name="material"/>
+                <field name="decripcion"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: MATERIAL -->
+
+    <!-- VISTA PIVOT: MATERIAL -->
+    <record model="ir.ui.view" id="view_act_esc_material_pivot">
+        <field name="name">material.tree</field>
+        <field name="model">act.esc.material</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="material">
+                <field name="codigo"/>
+                <field name="material"/>
+                <field name="decripcion"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: MATERIAL -->
+
+    <!-- MODELO: MATERIAL -->
+    <record model="ir.actions.act_window" id="action_act_esc_material">
+        <field name="name">MATERIAL</field>
+        <field name="res_model">act.esc.material</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: MATERIAL -->
+
+    <!-- MENÚ SECUNDARIO: MATERIAL
+    <menuitem name="MATERIAL" id="menu_act_esc_material" action="action_act_esc_material" parent="men_sec_act_esc"/> -->
+
+</odoo>

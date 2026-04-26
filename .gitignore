@@ -1,0 +1,7 @@
+virtual/**/*
+*.pyc
+/odoo-server.conf
+/odoo-server2.conf
+.vscode
+/venv/
+/.idea/

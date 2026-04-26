@@ -1,0 +1,207 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- VISTA: TIPO CLASE -->
+    <data>
+        <record model="ir.ui.view" id="view_pre_cat_tipoclase_form">
+            <field name="name">clasecompromiso.form</field>
+            <field name="model">pre.cat.tipoclase</field>
+            <field name="arch" type="xml">
+                <form string="clasecompromiso">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1"/>
+                    <separator string='Descripción' colspan="4"/>
+                    <field name="descripcion" colspan="4" nolabel="1" select="2"/>
+                    <field name="estado" select="0"/>
+                </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_pre_cat_tipoclase_tree">
+            <field name="name">clasecompromiso.tree</field>
+            <field name="model">pre.cat.tipoclase</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="clasecompromiso" editable="top">
+                    <field name="codigo"/>
+                    <field name="descripcion"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_pre_cat_tipoclase">
+            <field name="name">TIPO CLASE</field>
+            <field name="res_model">pre.cat.tipoclase</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+     </data>
+    <!-- FIN VISTA: TIPO CLASE  -->
+
+    <!-- VISTA FORM: TIPODOCUMENTO -->
+    <record model="ir.ui.view" id="view_pre_cat_tipodocumento_form">
+        <field name="name">tipodocumento.form</field>
+        <field name="model">pre.cat.tipodocumento</field>
+        <field name="arch" type="xml">
+            <form string="tipodocumento">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <separator string='Descripción' colspan="4"/>
+                <field name="descripcion" colspan="4" nolabel="1" select="2"/>
+                <field name="estado" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: TIPODOCUMENTO -->
+
+    <!-- VISTA TREE: TIPODOCUMENTO -->
+    <record model="ir.ui.view" id="view_pre_cat_tipodocumento_tree">
+        <field name="name">tipodocumento.tree</field>
+        <field name="model">pre.cat.tipodocumento</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="tipodocumento" editable="top">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: TIPODOCUMENTO -->
+
+    <!-- VISTA PIVOT: TIPODOCUMENTO -->
+    <record model="ir.ui.view" id="view_pre_cat_tipodocumento_pivot">
+        <field name="name">tipodocumento.tree</field>
+        <field name="model">pre.cat.tipodocumento</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="tipodocumento">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: TIPODOCUMENTO -->
+
+    <!-- MODELO: TIPODOCUMENTO -->
+    <record model="ir.actions.act_window" id="action_pre_cat_tipodocumento">
+        <field name="name">TIPODOCUMENTO</field>
+        <field name="res_model">pre.cat.tipodocumento</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: TIPODOCUMENTO -->
+
+    <!-- VISTA FORM: CLASEDOCUMENTO -->
+    <record model="ir.ui.view" id="view_pre_cat_clasedocumento_form">
+        <field name="name">clasedocumento.form</field>
+        <field name="model">pre.cat.clasedocumento</field>
+        <field name="arch" type="xml">
+            <form string="clasedocumento">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <separator string='Descripción' colspan="4"/>
+                <field name="descripcion" colspan="4" nolabel="1" select="2"/>
+                <field name="estado" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CLASEDOCUMENTO -->
+
+    <!-- VISTA TREE: CLASEDOCUMENTO -->
+    <record model="ir.ui.view" id="view_pre_cat_clasedocumento_tree">
+        <field name="name">clasedocumento.tree</field>
+        <field name="model">pre.cat.clasedocumento</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="clasedocumento" editable="top">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CLASEDOCUMENTO -->
+
+    <!-- VISTA PIVOT: CLASEDOCUMENTO -->
+    <record model="ir.ui.view" id="view_pre_cat_clasedocumento_pivot">
+        <field name="name">clasedocumento.tree</field>
+        <field name="model">pre.cat.clasedocumento</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="clasedocumento">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: CLASEDOCUMENTO -->
+
+    <!-- MODELO: CLASEDOCUMENTO -->
+    <record model="ir.actions.act_window" id="action_pre_cat_clasedocumento">
+        <field name="name">CLASEDOCUMENTO</field>
+        <field name="res_model">pre.cat.clasedocumento</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: CLASEDOCUMENTO -->
+
+    <!-- VISTA FORM: TIPOCERTIFICACION -->
+    <record model="ir.ui.view" id="view_pre_cat_tipocertificacion_form">
+        <field name="name">tipocertificacion.form</field>
+        <field name="model">pre.cat.tipocertificacion</field>
+        <field name="arch" type="xml">
+            <form string="tipocertificacion">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1"/>
+                <separator string='Descripción' colspan="4"/>
+                <field name="descripcion" colspan="4" nolabel="1" select="2"/>
+                <field name="estado" select="0"/>
+            </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: TIPOCERTIFICACION -->
+
+    <!-- VISTA TREE: TIPOCERTIFICACION -->
+    <record model="ir.ui.view" id="view_pre_cat_tipocertificacion_tree">
+        <field name="name">tipocertificacion.tree</field>
+        <field name="model">pre.cat.tipocertificacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="tipocertificacion" editable="top">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: TIPOCERTIFICACION -->
+
+    <!-- VISTA PIVOT: TIPOCERTIFICACION -->
+    <record model="ir.ui.view" id="view_pre_cat_tipocertificacion_pivot">
+        <field name="name">tipocertificacion.tree</field>
+        <field name="model">pre.cat.tipocertificacion</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="tipocertificacion">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: TIPOCERTIFICACION -->
+
+    <!-- MODELO: TIPOCERTIFICACION -->
+    <record model="ir.actions.act_window" id="action_pre_cat_tipocertificacion">
+        <field name="name">TIPOCERTIFICACION</field>
+        <field name="res_model">pre.cat.tipocertificacion</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: TIPOCERTIFICACION -->
+
+</odoo>

@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<odoo>
+    <template id="button_partida_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/rrhh_nomina/static/src/js/rrhh_partida.js" type="text/javascript" />
+        </xpath>
+    </template>
+
+    <!-- VISTA FORM: PARTIDA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_partida_form">
+        <field name="name">partida.form</field>
+        <field name="model">ges.rrhh.partida</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="partida">
+                <group col="4" colspan="2">
+                    <field name="codigo" select="1" />
+                    <field name="cargo_codigo" select="2" domain="[('es_cargo', '=', True)]" />
+                    <field name="nombre_cargo" select="0" />
+                    <field name="rmu_sueldo" select="0" />
+                    <field name="rmu_sueldo_anual" select="0" />
+                    <!-- <field name="documento" select="0" /> -->
+                    <field name="anio" select="0" />
+                    <!-- <field name="cantidad" select="0" /> -->
+                    <field name="presupuesto_id" select="0" />
+                    <field name="item" select="0" />
+                    <field name="nominal" select="0" />
+                    <field name="centro_gestor" select="0" />
+                    <field name="presupuesto" select="0" />
+                    <field name="historial_presupuesto" select="0" readonly="1" force_save="1" />
+                </group>
+            </form>
+        </field>
+    </record> <!-- FIN VISTA FORM: PARTIDA -->
+
+    <!-- VISTA TREE: PARTIDA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_partida_tree">
+        <field name="name">partida.tree</field>
+        <field name="model">ges.rrhh.partida</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="partida" editable="bottom" create="false">
+                <field name="nombre_cargo" />
+                <field name="servidor" />
+                <field name="nivel" />
+                <field name="rmu_sueldo" />
+                <field name="rmu_sueldo_anual" sum="Total Anual" />
+                <field name="historial_presupuesto" readonly="1" force_save="1" />
+                <!-- <field name="documento" /> -->
+                <field name="anio" attrs="{'readonly':[('servidor','=',False)]}" />
+                <!-- <field name="cantidad" /> -->
+                <field name="presupuesto_id" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                <field name="nominal" invisible="0" attrs="{'readonly':[('servidor','=',False)]}" />
+                <field name="centro_gestor" invisible="1" />
+                <field name="codigo" />
+            </tree>
+        </field>
+    </record> <!-- FIN VISTA TREE: PARTIDA -->
+
+    <!-- VISTA PIVOT: PARTIDA -->
+    <record model="ir.ui.view" id="view_ges_rrhh_partida_pivot">
+        <field name="name">partida.tree</field>
+        <field name="model">ges.rrhh.partida</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="partida">
+                <field name="codigo" />
+                <field name="cargo_codigo" />
+                <field name="nombre_cargo" />
+                <field name="rmu_sueldo" />
+                <field name="rmu_sueldo_anual" />
+                <!-- <field name="documento" /> -->
+                <field name="anio" />
+                <!-- <field name="cantidad" /> -->
+                <field name="presupuesto_id" />
+                <field name="item" />
+                <field name="nominal" />
+                <field name="centro_gestor" />
+                <field name="presupuesto" />
+                <field name="historial_presupuesto" />
+            </pivot>
+        </field>
+    </record> <!-- FIN VISTA PIVOT: PARTIDA -->
+
+    <!-- MODELO: PARTIDA -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_partida">
+        <field name="name">PARTIDA</field>
+        <field name="res_model">ges.rrhh.partida</field>
+        <field name="context">{'group_by':'item'}</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record> <!-- FIN MODELO: PARTIDA -->
+
+    <!-- MENÚ SECUNDARIO: PARTIDA -->
+    <menuitem name="PARTIDA" id="menu_ges_rrhh_partida" action="action_ges_rrhh_partida" parent="men_pri_ges_rrhh" sequence="4" />
+</odoo>

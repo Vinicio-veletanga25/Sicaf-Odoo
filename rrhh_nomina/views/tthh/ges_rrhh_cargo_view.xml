@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- <act_window name="Ver" id="update_state_action" res_model="ges.rrhh.motivo" binding_model="ges.rrhh.motivo" binding_views="list" view_mode="list" target="new" /> -->
+
+    <!-- VISTA FORM: CARGO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_cargo_form">
+        <field name="name">cargo.form</field>
+        <field name="model">ges.rrhh.cargo</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="cargo">
+                <group col="4" colspan="2">
+                    <field name="codigo" force_save="1" select="1" />
+                    <field name="nombre_cargo" />
+                    <field name="servidor_carrera" select="0" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CARGO -->
+
+    <!-- VISTA TREE: CARGO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_cargo_tree">
+        <field name="name">cargo.tree</field>
+        <field name="model">ges.rrhh.cargo</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="cargo" editable="bottom">
+                <field name="codigo" force_save="1" select="1" />
+                <field name="nombre_cargo" />
+                <field name="servidor_carrera" select="0" />
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA TREE: CARGO -->
+
+    <!-- VISTA PIVOT: CARGO -->
+    <record model="ir.ui.view" id="view_ges_rrhh_cargo_pivot">
+        <field name="name">cargo.tree</field>
+        <field name="model">ges.rrhh.cargo</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <pivot string="cargo">
+                <field name="codigo" select="1" />
+                <field name="planificacion_codigo" />
+                <field name="servidor_carrera" select="0" />
+            </pivot>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: CARGO -->
+
+    <!-- MODELO: CARGO -->
+    <record model="ir.actions.act_window" id="action_ges_rrhh_cargo">
+        <field name="name">CARGO</field>
+        <field name="res_model">ges.rrhh.cargo</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: CARGO -->
+
+    <!-- MENÚ SECUNDARIO: CARGO -->
+    <!-- <menuitem name="CARGO" id="menu_ges_rrhh_motivo" action="action_ges_rrhh_motivo" parent="men_sec_ges_rrhh" /> -->
+
+</odoo>

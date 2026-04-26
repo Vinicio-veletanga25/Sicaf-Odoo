@@ -1,0 +1,378 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <template id="button_render_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/inventarios/static/src/js/inventario.js" type="text/javascript" />
+        </xpath>
+    </template>
+    <!-- MENÚ PRINCIPAL -->
+    <menuitem name="CUADRE FISICO" id="men_pri_inv_cua_fisico" parent="men_pri_inv" />
+
+    <!-- MENÚ SECUNDARIO -->
+    <!--  <menuitem name="MENU INV_BOD" id="men_sec_inv_bod" parent="men_pri_inv_bod"/>-->
+    <!-- VISTA FORM: CUADRE FISICO -->
+
+    <record model="ir.ui.view" id="view_inv_cua_cuadre_form">
+
+        <field name="name">cuadre.form</field>
+        <field name="model">inv.cua.cuadre</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="CUADRE" edit='false' create='false'>
+
+                <header>
+                    <!-- CAMBIAR USUARIO POR LOS GRUPOS -->
+                    <field name="state" widget="statusbar" statusbar_visible="cuadre,cuadre_definitivo" invisible="1" />
+                    <field name="state1" widget="statusbar" statusbar_visible="guardado,editando" invisible='1' />
+                    <button name="accion_cuadrar" string="CUADRE" class="oe_highlight" type="object" attrs="{'invisible':['|',('state','!=','finalizar'),('usuario_id','!=',2)]}"></button>
+                    <button name="actualizar_productos" string="ACTUALIZAR" class="oe_highlight" type="object" attrs="{'invisible':['|','|',('state','==','base'),('state','==','cuadre_definitivo'),('usuario_id','!=',2)]}"></button>
+                    <button name="accion_cuadre_definitivo" string="CUADRE DEFINITIVO" class="oe_highlight" type="object" attrs="{'invisible':['|',('state','!=','cuadre'),('usuario_id','!=',2)]}"></button>
+                    <button name="editar" string="EDITAR" class="oe_highlight" type="object" attrs="{'invisible': ['|','|',('state1', '=', 'editando'),('usuario_id','==',2),('state', '!=', 'base')]}"></button>
+                    <button name="guardar" string="GUARDAR" class="oe_highlight" type="object" attrs="{'invisible': ['|','|',('state1', '=', 'guardado'),('usuario_id','==',2),('state', '!=', 'base')]}"></button>
+                    <button name="finalizar" string="FINALIZAR" class="oe_highlight" type="object" confirm="ESTA SEGURO UNA VEZ ACEPTADO NO SE PODRA MODIFICAR" attrs="{'invisible': ['|','|',('state1', '=', 'editando'),('usuario_id','==',2),('state', '!=', 'base')]}"></button>
+                    <button name="generar_actas" string="GENERAR ACTAS" class="oe_highlight" type="object" attrs="{'invisible': ['|','|',('state1', '=', 'editando'),'|',('state1', '=', 'guardando'),('usuario_id','!=',2),('state', '!=', 'cuadre_definitivo')]}"></button>
+                </header>
+                <div>
+                    <field name="usuario_id" invisible="1" />
+                </div>
+                <div>
+                    <field name="respaldo_cuadre"/>
+                </div>
+                <div>
+                    <field name="cuadre_cabecera_ids" context="{'id':id,'usuario_id':usuario_id}" />
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_inv_cua_cuadre_tree">
+        <field name="name">cuadre.tree</field>
+        <field name="model">inv.cua.cuadre</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="CUADRE" create='false'>
+                <field name="mes_actual" />
+                <field name="cuadre_cabecera_ids" />
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_inv_cua_cuadrecabecera_form">
+        <field name="name">cuadre.form</field>
+        <field name="model">inv.cua.cuadrecabecera</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="CUADRE CABECERA">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="editar,guardar" invisible="1" />
+                </header>
+                <group invisible="1">
+                    <field name="bodega_id" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" widget='selection' />
+                    <field name="cuenta_id" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" widget='selection' />
+                    <field name="auxiliar1" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" widget='selection' />
+                    <field name="auxiliar2" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" widget='selection' />
+                    <field name="auxiliar3" readonly="1" force_save="1" options="{'no_open': True,'no_create':True,'no_create_edit':True}" widget='selection' />
+                </group>
+                <group>
+                    <field name="auxiliar1_cod" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                    <field name="auxiliar2_cod" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                    <field name="auxiliar3_cod" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                    <field name="auxiliar1_des" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                    <field name="auxiliar2_des" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                    <field name="auxiliar3_des" style="margin:0px" readonly="1" force_save="1" invisible="1" />
+                </group>
+                <group>
+                    <div>
+                        <field name="cuadre_fisico_ids" />
+                    </div>
+                </group>
+                <footer>
+                    <button name="guardar" string="GUARDAR" states="editar" class="oe_highlight" type="object"></button>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_inv_cua_cuadrecabecera_tree">
+        <field name="name">cuadrecabecera.tree</field>
+        <field name="model">inv.cua.cuadrecabecera</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="CUADRE FISICO" delete='false' create='false'>
+                <field name="bodega_id" invisible="1" />
+                <field name="cuenta_id" invisible="1" />
+                <field name="auxiliar1" invisible="1" />
+                <field name="auxiliar2" invisible="1" />
+                <field name="auxiliar3" invisible="1" />
+                <field name="auxiliar1_cod" invisible="1" />
+                <field name="auxiliar2_cod" invisible="1" />
+                <field name="auxiliar3_cod" invisible="1" />
+                <field name="auxiliar1_des" invisible="1" />
+                <field name="auxiliar2_des" invisible="1" />
+                <field name="auxiliar3_des" invisible="1" />
+                <field name="cuadre_fisico_ids" invisible="1" />
+                <field name="cuadre_cabecera_ids_tree_view" attrs="{'column_invisible':[('parent.usuario_id','!=',2)]}" />
+                <field name="cuadre_cabecera_ids_tree_view_b" attrs="{'column_invisible':[('parent.usuario_id','==',2)]}" />
+                <!--attrs="{'invisible':[('state','in',['draft'])]}"-->
+                <!-- attrs="{'column_invisible':[('parent.some_field_in_parent_record', '==', True)]}" -->
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_inv_cua_cuadrefisico_form">
+        <field name="name">cuadrefisico.form</field>
+        <field name="model">inv.cua.cuadrefisico</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="CUADRE FISICO">
+                <sheet>
+                    <group>
+                        <field name="producto_id" />
+                        <field name="cantidad_jefe" invisible="1" />
+                        <field name="cantidad_bodeguero" />
+                        <field name="diferencia" invisible="1" />
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+    <!-- FIN VISTA FORM: CUADRE FISICO -->
+
+    <!-- VISTA TREE: CUADRE FISICO -->
+    <record model="ir.ui.view" id="view_inv_cua_cuadrefisico_tree">
+        <field name="name">cuadrefisico.tree</field>
+        <field name="model">inv.cua.cuadrefisico</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree editable="top" string="CUADRE FISICO" create="false" delete="false" class="tree_no_open" decoration-info="state=='guardar'">
+                <field name="producto_id" readonly="1" force_save="1" options="{'no_open':True,'no_create':True,'no_create_edit':True}" />
+                <field name="cantidad_jefe" readonly="1" force_save="1" invisible="1" />
+                <field name="cantidad_bodeguero" />
+                <field name="state" invisible="1" />
+                <field name="diferencia" readonly="1" force_save="1" invisible="1" />
+                <!-- <field name="usuario_id" invisible="1" /> -->
+                <!-- attrs="{'invisible': [('usuario_id', '=', 2)]} -->
+            </tree>
+        </field>
+    </record>
+    <!-- codigo para cambiar de color -->
+    <!-- <tree string="Idea Categories" decoration-info="state=='draft'"
+    decoration-danger="state=='trashed'">
+    <field name="name"/>
+    <field name="state"/>
+</tree> -->
+    <!-- FIN VISTA TREE: CUADRE FISICO -->
+
+    <!-- VISTA PIVOT: CUADRE FISICO -->
+
+    <!-- FIN VISTA PIVOT: CUADRE FISICO -->
+
+    <!-- MODELO: CUADRE FISICO -->
+    <record model="ir.actions.act_window" id="action_inv_cua_cuadre">
+        <field name="name">CUADRE FISICO</field>
+        <field name="res_model">inv.cua.cuadre</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+
+    <!-- FIN MODELO: CUADRE FISICO -->
+
+    <!-- REGLA -->
+    <!-- <record model="ir.rule" id="ocultar_id">
+        <field name="name">ocultar</field>
+        <field name="model_id" ref="model_inv_ordenbodega_ordenbodega" />
+        <field eval="0" name="perm_unlink" />
+        <field eval="1" name="perm_write" />
+        <field eval="1" name="perm_read" />
+        <field eval="0" name="perm_create" />
+        <field name="domain_force">[ ('state','in',['registrado'])]</field>
+    </record> -->
+    <!-- OREDEN DE REQUERIMIENTO -->
+    <record model="ir.actions.act_window" id="action_inv_ordenbodega_ordenbodega2">
+        <field name="name">ORDEN DE RQUERIMIENTO</field>
+        <field name="res_model">inv.ordenbodega.ordenbodega</field>
+        <field name="domain">[('state','in',['aprobado']),('state1','in',['generado'])]</field>
+    </record>
+
+    <!-- MODELO: EGRESO -->
+    <record model="ir.actions.act_window" id="action_inv_egreso_egreso2">
+        <field name="name">EGRESO</field>
+        <field name="res_model">inv.egreso.egreso</field>
+        <field name="domain">['|',('state','in',['registrado']),('state','in',['solicitado'])]</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <record id="view_notificacion_wizard" model="ir.ui.view">
+        <field name="name">ADVERTENCIA1</field>
+        <field name="model">notificacion.wizard</field>
+        <field name="arch" type="xml">
+            <form string="NOTIFICACION">
+                <div>
+                    <field name="mensaje" />
+                </div>
+                <footer>
+                    <div>
+                        <button string="OK" special="cancel" class="oe_highlight" />
+                    </div>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_articulos_wizard" model="ir.ui.view">
+        <field name="name">ADVERTENCIA2</field>
+        <field name="model">notificacion_articulo.wizard</field>
+        <field name="arch" type="xml">
+            <form string="ARTICULO">
+                <div>
+                    <p>
+                        <center>
+                            <field name="mensaje_notificacion" readonly="1" />
+                        </center>
+                    </p>
+                </div>
+                <field name="opcion" invisible="1" />
+                <div width="120" attrs="{'invisible': [('opcion', '=', '1')]}">
+                    <field name="seleccion_devolucion" placeholder="SELECCIONE" />
+                </div>
+                <footer>
+                    <div>
+                        <button name="siguiente" string="SIGUIENTE" class="oe_highlight" type="object" attrs="{'invisible': [('opcion', '=', '2')]}" />
+                    </div>
+                    <div>
+                        <button name="opcion_a" string="SIGUIENTE" class="oe_highlight" type="object" attrs="{'invisible': [('opcion', '=', '1')]}" />
+                    </div>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_inv_acta" model="ir.ui.view">
+        <field name="name">ACTA</field>
+        <field name="model">inv.cua.acta</field>
+        <field name="arch" type="xml">
+            <form string="ACTA">
+                <div>
+                    <div>
+                        <div>
+                            <field name="bodega" readonly="1" force_save="1" />
+                        </div>
+                    </div>
+                    CUSTODIO
+                    <field name="bodeguero" readonly="1" force_save="1" />
+                </div>
+                <div>
+                    <field name="acta_detalle_ids" readonly="1" force_save="1" />
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_inv_cua_acta_tree">
+        <field name="name">acta.tree</field>
+        <field name="model">inv.cua.acta</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="bodega" readonly="1" force_save="1" />
+                <field name="bodeguero" readonly="1" force_save="1" />
+            </tree>
+        </field>
+    </record>
+    <record id="view_inv_acta_detalle" model="ir.ui.view">
+        <field name="name">ACTA DETALLE</field>
+        <field name="model">inv.cua.actadetalle</field>
+        <field name="arch" type="xml">
+            <form string="ACTA DETALLE">
+                <field name="producto_codigo" readonly="1" force_save="1" />
+                <field name="cantidad" readonly="1" force_save="1" />
+                <field name="producto_descripcion" readonly="1" force_save="1" />
+                <footer></footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_inv_cua_actadetalle_tree">
+        <field name="name">actadetalle.tree</field>
+        <field name="model">inv.cua.actadetalle</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree class="tree_no_open">
+                <field name="producto_codigo" readonly="1" force_save="1" />
+                <field name="cantidad" readonly="1" force_save="1" />
+                <field name="producto_descripcion" readonly="1" force_save="1" />
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_inv_cua_acta">
+        <field name="name">ACTA</field>
+        <field name="res_model">inv.cua.acta</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_inv_acta_periodo" model="ir.ui.view">
+        <field name="name">periodo.form</field>
+        <field name="model">inv.cua.periodocuadref</field>
+        <field name="arch" type="xml">
+            <form string="PERIODO">
+                <sheet>
+                    <header>
+                        <field name="state" widget="statusbar" statusbar_visible="inactivo,activo" />
+                    </header>
+                    <field name="periodo_vigente" invisible="1"/>
+                    <field name="num_periodo" invisible="1"/>
+
+                    <table style="width:100%">
+                        <tr>
+                            <th>SELECCIONE EL PERIODO PARA EL CUADRE FISICO</th>
+                            <td>
+                                <field name="periodo_cuadre" style="width:30%" />
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <th>DESCRIPCION</th>
+                            <td>
+                                <field name="descripcion" readonly="1" force_save="1" />
+                            </td>
+                        </tr>
+                        <tr attrs="{'invisible':[('num_periodo','=',0)]}">
+                            <th>
+                            HYPERTEXTO PARA REALIZAR EL CAMBIO DE PERIODO
+                        </th>
+                            <td>
+                                <field name="documento_cambio_periodo" />
+                            </td>
+                        </tr>
+                    </table>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_inv_cua_periodo_tree">
+        <field name="name">periodo.tree</field>
+        <field name="model">inv.cua.periodocuadref</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="periodo_cuadre" />
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_inv_cua_periodo">
+        <field name="name">CONFIGURAR PERIODO</field>
+        <field name="res_model">inv.cua.periodocuadref</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENÚ SECUNDARIO: CUADRE FISICO -->
+    <menuitem name="CUADRE FISICO" id="menu_inv_cua_cuadre" action="action_inv_cua_cuadre" parent="men_pri_inv_cua_fisico" />
+    <menuitem name="EMITIR ORDENES NO DESPACHADOS" id="menu_inv_ord_pendientes" action="action_inv_ordenbodega_ordenbodega2" parent="men_pri_inv_cua_fisico" />
+    <menuitem name="ACTAS GENERADAS" id="menu_inv_cua_acta" action="action_inv_cua_acta" parent="men_pri_inv_cua_fisico" />
+    <menuitem name="CAMBIAR PERIODO" id="menu_inv_cua_periodo" action="action_inv_cua_periodo" parent="men_pri_inv_cua_fisico" />
+    <!-- <menuitem name="EMITIR EGRESOS NO DESPACHADOS" id="menu_inv_egr_pendientes" action="action_inv_egreso_egreso2" parent="men_pri_inv_cua_fisico" /> -->
+
+</odoo>

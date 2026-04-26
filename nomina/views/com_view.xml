@@ -1,0 +1,344 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <template id="button_servers_js" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script src="/nomina/static/src/js/servers.js" type="text/javascript"/>
+        </xpath>
+    </template>
+
+
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem name="SISTEMA" id="men_sec_com" parent="men_pri_com"/>
+    <!-- VISTA FORM: EMPLEADO -->
+    <record model="ir.ui.view" id="view_control_horario_form">
+        <field name="name">control.horario.form</field>
+        <field name="model">control.horario</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="controlhorario">
+
+                <group string="Control Horario" col="2">
+                    <field name="personas"/>
+                    <field name="horarios" select="0"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- VISTA PIVOT: PLAZOEJECUCION -->
+    <record model="ir.ui.view" id="view_crear_horario_tree">
+        <field name="name">crear.horario.tree</field>
+        <field name="model">crear.horario</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="fechasfestivas" editable="top">
+                <field name="codigo"/>
+                <field name="modalida"/>
+                <field name="horas"/>
+                <field name="fecha_entrada"/>
+                <field name="fecha_salida_comida"/>
+                <field name="fecha_entrada_comida"/>
+                <field name="fecha_salida"/>
+                <field name="tiempog"/>
+                <field name="tiempomae1"/>
+                <field name="tiempoms1"/>
+                <field name="tiempomae2"/>
+                <field name="tiempoms2"/>
+                <field name="tiempominides"/>
+                <field name="tiempomaxides"/>
+
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PLAZOEJECUCION -->
+
+    <!-- MODELO: PLAZOEJECUCION -->
+    <record model="ir.actions.act_window" id="action_crear_horario">
+        <field name="name">CREAR HORARIOS</field>
+        <field name="res_model">crear.horario</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PLAZOEJECUCION -->
+
+    <!-- MENÚ SECUNDARIO: PLAZOEJECUCION -->
+    <menuitem name="CREAR HORARIOS" id="menu_crear_horario" action="action_crear_horario" parent="men_sec_com"
+              sequence="1"/>
+
+    <!--FIN VISTA FORM: EMPLEADO -->
+
+    <!-- VISTA TREE: EMPLEADO -->
+    <record model="ir.ui.view" id="view_control_horario_tree">
+        <field name="name">control.horario.tree</field>
+        <field name="model">control.horario</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="empleado" create="false" editable="top">
+                <field name="codigo"/>
+                <field name="personas"/>
+                <field name="horarios"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FIN VISTA TREE: EMPLEADO -->
+
+    <!-- MODELO: EMPLEADO -->
+    <record model="ir.actions.act_window" id="action_control_horario">
+        <field name="name">CONTROL HORARIO</field>
+        <field name="res_model">control.horario</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: EMPLEADO -->
+
+    <!-- MENÚ SECUNDARIO: EMPLEADO -->
+    <menuitem name="CONTROL HORARIO" id="menu_control_horario" action="action_control_horario" parent="men_sec_com"
+              sequence="3"/>
+
+    <!-- se Crea  el resgistro de asistencia-->
+
+    <!-- VISTA TREE: NIVELJERARQUICOSUPERIOR -->
+    <record model="ir.ui.view" id="view_control_horario_asistencia_tree">
+        <field name="name">control.horario.asistencia.tree</field>
+        <field name="model">control.horario.asistencia</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="listarhorarios" editable="top">
+
+                <field name="hfijadoe" class="alert alert-primary"/>
+                <field name="fecha_entrada" class="alert alert-warning"/>
+
+                <field name="salida_comida_fijada" class="alert alert-primary"/>
+                <field name="fecha_salida_comida" class="alert alert-warning"/>
+
+                <field name="entrada_comidaf" class="alert alert-primary"/>
+                <field name="fecha_entrada_comida" class="alert alert-warning"/>
+
+                <field name="salida_fijada" class="alert alert-primary"/>
+                <field name="fecha_salida" class="alert alert-warning"/>
+            </tree>
+        </field>
+
+    </record>
+
+    <!-- MODELO: EMPLEADO -->
+    <record model="ir.actions.act_window" id="action_control_horario_asistencia">
+        <field name="name">CONTROL HORARIO</field>
+        <field name="res_model">control.horario.asistencia</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: EMPLEADO -->
+
+
+    <!-- MENÚ SECUNDARIO: EMPLEADO -->
+    <menuitem name="REGISTRO ASISTENCIA" id="menu_control_horario_asistencia" action="action_control_horario_asistencia"
+              parent="men_sec_com" sequence="4"/>
+
+
+    <!--VISTA TREE: SERVIDORES -->
+    <record model="ir.ui.view" id="view_servidores_form">
+        <field name="name">servidores.form</field>
+        <field name="model">servidores</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="listarservidores" create='false'>
+                <header>
+                    <button name="crear_anios1" type="object" string="Listar Anios"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <!--                    widget="handle"-->
+                        <field name="servidores"/>
+                        <field name="aniosr"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!---->
+
+    <!--VISTA TREE: SERVIDORES -->
+    <record model="ir.ui.view" id="view_servidores_tree">
+        <field name="name">servidores.tree</field>
+        <field name="model">servidores</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="listarservidores" create="false">
+                <field name="servidores"/>
+            </tree>
+        </field>
+    </record>
+    <!---->
+
+    <!-- MODELO: SERVIDORES -->
+    <record model="ir.actions.act_window" id="action_servidores">
+        <field name="name">SERVIDORES</field>
+        <field name="res_model">servidores</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_servidores_tree"/>
+    </record>
+    <!-- FIN MODELO: SERVIDORES -->
+
+
+    <!-- MENÚ SECUNDARIO: SERVIDORES -->
+    <menuitem name="SERVIDORES" id="menu_servidores" action="action_servidores"
+              parent="menu_control_horario_asistencia"/>
+
+    <!---->
+
+
+    <!-- AÑOS  VISTA FORM-->
+<!--    <record model="ir.ui.view" id="view_anios_form">-->
+<!--        <field name="name">anios.form</field>-->
+<!--        <field name="model">anios</field>-->
+<!--        <field name="type">form</field>-->
+<!--        <field name="arch" type="xml">-->
+
+<!--            <form string="listasanios">-->
+
+<!--                <group string="lISTAR ANIOS" col="2">-->
+<!--                    <field name="anios" attrs="{'invisible': [('anioss','!=', False)]}"/>-->
+<!--                    <field name="anioss" attrs="{'invisible': [('anios','=', False)]}"/>-->
+<!--                    <field name="meses"/>-->
+
+
+<!--                </group>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <record model="ir.ui.view" id="view_anios_tree">
+        <field name="name">anios.tree</field>
+        <field name="model">anios</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="listasanios" editable="bottom">
+<!--                <field name="anios" attrs="{'invisible': [('anioss','=', True)]}"/>-->
+                <field name="anioss"/>
+<!--                <field name="meses"/>-->
+
+
+            </tree>
+        </field>
+    </record>
+
+    <!-- MODELO: EMPLEADO -->
+    <record model="ir.actions.act_window" id="action_anios">
+        <field name="name">ANIOOS</field>
+        <field name="res_model">anios</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: EMPLEADO -->
+
+
+    <!-- MESES  VISTA FORM-->
+<!--    <record model="ir.ui.view" id="view_meses_form">-->
+<!--        <field name="name">meses.form</field>-->
+<!--        <field name="model">meses</field>-->
+<!--        <field name="type">form</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="listasanios">-->
+<!--                <group string="lISTAR meses" col="2">-->
+<!--                    <field name="meses" attrs="{'invisible': [('mesess','!=', False)]}"/>-->
+<!--                    <field name="mesess" attrs="{'invisible': [('meses','=', False)]}"/>-->
+
+<!--                    <field name="dias"/>-->
+<!--                </group>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <record model="ir.ui.view" id="view_meses_tree">
+        <field name="name">meses.tree</field>
+        <field name="model">meses</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="listasanios">
+<!--                <field name="codigo"/>-->
+                <field name="mesess"/>
+<!--                <field name="dias"/>-->
+
+            </tree>
+        </field>
+    </record>
+
+    <!-- MODELO: EMPLEADO -->
+    <record model="ir.actions.act_window" id="action_meses">
+        <field name="name">MESES</field>
+        <field name="res_model">meses</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: EMPLEADO -->
+
+
+    <!-- DIAS  VISTA FORM-->
+    <record model="ir.ui.view" id="view_dias_form">
+        <field name="name">dias.form</field>
+        <field name="model">dias</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="listasdias">
+                <group string="lISTAR DIAS" col="2">
+                    <field name="dias" attrs="{'invisible': [('diass','!=', False)]}"/>
+                    <field name="diass" attrs="{'invisible': [('dias','=', False)]}"/>
+                    <field name="registro"></field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_dias_tree">
+        <field name="name">dias.tree</field>
+        <field name="model">dias</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="listasdias">
+                <field name="codigo"/>
+                <field name="diass" attrs="{'invisible': [('diass','=', True)]}"/>
+                <field name="registro"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- MODELO:DIAS-->
+    <record model="ir.actions.act_window" id="action_dias">
+        <field name="name">DIAS</field>
+        <field name="res_model">dias</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: EMPLEADO -->
+
+
+    <!-- VISTA PIVOT: PLAZOEJECUCION -->
+    <record model="ir.ui.view" id="view_fechas_festivas_pivot">
+        <field name="name">fechas.festivas.tree</field>
+        <field name="model">fechas.festivas</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="fechasfestivas" editable="top">
+                <field name="codigo"/>
+                <field name="fechafestiva"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+                <field name="fecharecuperable" attrs="{'invisible': [('estado','=', False)]}"/>
+                <field name="horarios" attrs="{'invisible': [('estado','=', False)]}" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+    <!-- FIN VISTA PIVOT: PLAZOEJECUCION -->
+
+    <!-- MODELO: PLAZOEJECUCION -->
+    <record model="ir.actions.act_window" id="action_fechas_festivas">
+        <field name="name">CONTROL FECHAS FESTIVAS</field>
+        <field name="res_model">fechas.festivas</field>
+        <field name="view_mode">tree,pivot,form</field>
+    </record>
+    <!-- FIN MODELO: PLAZOEJECUCION -->
+
+    <!-- MENÚ SECUNDARIO: PLAZOEJECUCION -->
+    <menuitem name="CONTROL FECHAS FESTIVAS" id="menu_fechas_festivas" action="action_fechas_festivas"
+              parent="men_sec_com" sequence="2"/>
+</odoo>
+

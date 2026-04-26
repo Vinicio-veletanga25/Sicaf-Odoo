@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<odoo>
+<!-- VISTA FORM: NIVELJERARQUICOSUPERIOR -->
+<record model="ir.ui.view" id="view_ges_rrhh_niveljerarquicosuperior_form">
+    <field name="name">niveljerarquicosuperior.form</field>
+    <field name="model">ges.rrhh.niveljerarquicosuperior</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="niveljerarquicosuperior">
+            <group col="4" colspan="2">
+                <field name="codigo" select="1" />
+                <field name="grupo_ocupacional" select="2" />
+                <field name="grado" select="0" />
+                <field name="rmu_min" select="0" />
+                <field name="rmu_max" select="0" />
+            </group>
+        </form>
+    </field>
+</record><!-- FIN VISTA FORM: NIVELJERARQUICOSUPERIOR -->
+
+<!-- VISTA TREE: NIVELJERARQUICOSUPERIOR -->
+<record model="ir.ui.view" id="view_ges_rrhh_niveljerarquicosuperior_tree">
+    <field name="name">niveljerarquicosuperior.tree</field>
+    <field name="model">ges.rrhh.niveljerarquicosuperior</field>
+    <field name="type">tree</field>
+    <field name="arch" type="xml">
+        <tree string="niveljerarquicosuperior" editable="top">
+            <field name="codigo" />
+            <field name="grupo_ocupacional" />
+            <field name="grado" />
+            <field name="rmu_min" />
+            <field name="rmu_max" />
+        </tree>
+    </field>
+</record><!-- FIN VISTA TREE: NIVELJERARQUICOSUPERIOR -->
+
+<!-- VISTA PIVOT: NIVELJERARQUICOSUPERIOR -->
+<record model="ir.ui.view" id="view_ges_rrhh_niveljerarquicosuperior_pivot">
+    <field name="name">niveljerarquicosuperior.tree</field>
+    <field name="model">ges.rrhh.niveljerarquicosuperior</field>
+    <field name="type">tree</field>
+    <field name="arch" type="xml">
+        <pivot string="niveljerarquicosuperior">
+            <field name="codigo" />
+            <field name="grupo_ocupacional" />
+            <field name="grado" />
+            <field name="rmu_min" />
+            <field name="rmu_max" />
+        </pivot>
+    </field>
+</record><!-- FIN VISTA PIVOT: NIVELJERARQUICOSUPERIOR -->
+
+<!-- MODELO: NIVELJERARQUICOSUPERIOR -->
+<record model="ir.actions.act_window" id="action_ges_rrhh_niveljerarquicosuperior">
+    <field name="name">NIVEL JERARQUICO SUPERIOR (NJS)</field>
+    <field name="res_model">ges.rrhh.niveljerarquicosuperior</field>
+    <field name="view_mode">tree,pivot,form</field>
+</record><!-- FIN MODELO: NIVELJERARQUICOSUPERIOR -->
+
+<!-- MENÚ SECUNDARIO: NIVELJERARQUICOSUPERIOR -->
+<menuitem name="NIVEL JERARQUICO SUPERIOR" id="menu_ges_rrhh_niveljerarquicosuperior" action="action_ges_rrhh_niveljerarquicosuperior" parent="men_sec_ges_rrhh" />
+</odoo>
