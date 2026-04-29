@@ -1,7 +1,0 @@
-"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
-"access_con_gas_anioejercicio","con.gas.AnioEjercicio","model_con_gas_anioejercicio","base.group_user",1,1,1,1
-"access_con_gas_claseregistro","con.gas.ClaseRegistro","model_con_gas_claseregistro","base.group_user",1,1,1,1
-"access_con_gas_clasemodificacion","con.gas.ClaseModificacion","model_con_gas_clasemodificacion","base.group_user",1,1,1,1
-"access_con_gas_clasegasto","con.gas.ClaseGasto","model_con_gas_clasegasto","base.group_user",1,1,1,1
-"access_con_gas_clasermg","con.gas.ClaseRMG","model_con_gas_clasermg","base.group_user",1,1,1,1
-"access_eje_gas_ejecuciongastos","eje.gas.EjecucionGastos","model_eje_gas_ejecuciongastos","base.group_user",1,1,1,1

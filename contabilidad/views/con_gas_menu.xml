@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<odoo>
-
-    <!-- MENÚ PRINCIPAL -->
-    <menuitem id="men_pri_con_gas" name="CONTABILIDAD" />
-
-</odoo>

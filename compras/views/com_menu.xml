@@ -1,7 +1,0 @@
-<?xml version="1.0"?>
-<odoo>
-
-    <!-- MENÚ PRINCIPAL -->
-    <menuitem name="COMPRAS" id="men_pri_com"/>
-    
-</odoo>

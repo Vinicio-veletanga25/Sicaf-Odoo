@@ -1,4 +1,0 @@
-"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
-"access_fel_facturacabecera","fel.FacturaCabecera","model_fel_facturacabecera","base.group_user",1,1,1,1
-"access_fel_facturadetalle","fel.FacturaDetalle","model_fel_facturadetalle","base.group_user",1,1,1,1
-"access_fel_productos","fel.Productos","model_fel_productos","base.group_user",1,1,1,1

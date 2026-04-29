@@ -1,2 +1,0 @@
-# operaciones_aeroportuarias
-
